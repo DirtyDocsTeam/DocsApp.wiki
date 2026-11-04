@@ -15,7 +15,7 @@ _предпросмотра нет: положите рядом `context.png` (�
 ![context.jpg](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/context.jpg)
 _209.8 КБ · [оригинал](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg)_
 
-- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (4.6 КБ)
+- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (4.9 КБ)
 
 ![schema.png](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.png)
 _929.8 КБ · [оригинал](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.png)_
