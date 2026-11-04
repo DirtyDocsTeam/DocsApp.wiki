@@ -189,18 +189,14 @@ _Требует уточнения_: закрепить одно значени�
 _Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
 
 - [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) — исходник draw.io (33.8 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
-_предпросмотра нет: положите рядом `context.png` (экспорт draw.io) — он встроится картинкой_
 
-![context.jpg](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/context.jpg)
-_209.8 КБ · [оригинал](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg)_
+- [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
 
 - [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (4.9 КБ)
 
-![schema.png](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.png)
-_929.8 КБ · [оригинал](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.png)_
+- [schema.png](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.png) — изображение (929.8 КБ)
 
-![schema.svg](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg)
-_34.4 КБ · [оригинал](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg)_
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (34.4 КБ)
 
 - [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
 

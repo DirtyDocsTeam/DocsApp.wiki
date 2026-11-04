@@ -173,7 +173,6 @@ _Сгенерировано автоматически: артефакты ря�
 
 - [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (4.9 КБ)
 
-![schema.png](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.png)
-_929.8 КБ · [оригинал](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.png)_
+- [schema.png](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.png) — изображение (929.8 КБ)
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
