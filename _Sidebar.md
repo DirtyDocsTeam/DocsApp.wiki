@@ -2,6 +2,12 @@
 
 [Артефакты](Artifacts) · [Глоссарий](glossary)
 
+**[API: контракты](api)**
+
+- [GraphQL API](api--graphql)
+- [gRPC API](api--grpc)
+- [REST API](api--rest)
+
 **[Дизайн и проектирование](design)**
 
 - [Архитектура: C4-контекст, ERD и схема БД](design--design)
