@@ -8,24 +8,12 @@ _Собрано из кода автоматически: `make api-docs` (в CI
 
 Основное API приложения: приём и оркестрация задач, стили и темы, задания конвертации.
 
-_Откуда данные: код в `backend/api` — 27 файлов._
+_Откуда данные: код в `backend/api` — 26 файлов._
 
-### Запросы
+> ⚠ GraphQL: в исходниках не найдено ни `@Query`, ни `@Mutation`
 
-_Читают данные и ничего не меняют._
+Полей `@Query`/`@Mutation` в исходниках нет.
 
-| Поле | Аргументы | Возвращает | Описание |
-|---|---|---|---|
-| `sayHello` | name: String = "World" | `String` | Say hello |
-
-#### `sayHello(name: String = "World"): String`
-
-Say hello
-
-| Аргумент | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `name` | `String` | `"World"` | — |
-
-_Объявлено: [`HelloGraphQLResource.kt:13`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/HelloGraphQLResource.kt#L13)_
+_GraphQL-полей не нашлось: в исходниках нет `@Query`/`@Mutation`, а SDL в артефактах сборки отсутствует._
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
