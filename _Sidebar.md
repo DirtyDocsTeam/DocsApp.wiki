@@ -11,12 +11,15 @@
 **[Дизайн и проектирование](design)**
 
 - [Архитектура: C4-контекст, ERD и схема БД](design--design)
+- [ERD: модель данных](design--erd)
+
+**[QA и тестирование](qa)**
+
+- [UserStory](qa--userstory)
 
 **[Исследования](research)**
 
 - [Подход «Книга в Markdown» — разбор и переносимость](research--book-to-markdown-approach)
 - [Извлечение стилей из DOCX — исследование](research--docx-style-extraction)
 - [PoC: экстрактор стилей из DOCX](research--poc)
-
-**[QA и тестирование](qa)**
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
