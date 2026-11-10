@@ -10,10 +10,333 @@ _Собрано из кода автоматически: `make api-docs` (в CI
 
 _Откуда данные: код в `backend/api` — 26 файлов._
 
-> ⚠ GraphQL: в исходниках не найдено ни `@Query`, ни `@Mutation`
+### Запросы
 
-Полей `@Query`/`@Mutation` в исходниках нет.
+_Читают данные и ничего не меняют._
 
-_GraphQL-полей не нашлось: в исходниках нет `@Query`/`@Mutation`, а SDL в артефактах сборки отсутствует._
+| Поле | Аргументы | Возвращает | Описание |
+|---|---|---|---|
+| `getTheme` | id: Long | `Theme?` | Get theme by id |
+| `getTheme` | id: Long | `ThemeCollection?` | Get theme collection by id |
+| `getThemes` | ids: List<Long> | `List<Theme>` | Get themes by ids |
+| `getThemes` | ids: List<Long> | `List<ThemeCollection>` | Get theme collections by ids |
+| `listPersonalThemes` | limit: Int = 10, offset: Int = 0 | `List<Theme>` | List personal themes |
+| `listPersonalThemes` | limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | List personal theme collections |
+| `listThemes` | limit: Int = 10, offset: Int = 0 | `List<Theme>` | List themes |
+| `listThemes` | limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | List theme collections |
+| `me` | — | `User?` | Get current user |
+| `searchPersonalThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<Theme>` | Search personal themes |
+| `searchPersonalThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | Search personal theme collections |
+| `searchThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<Theme>` | Search themes |
+| `searchThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | Search theme collections |
+
+#### `getTheme(id: Long): Theme?`
+
+Get theme by id
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+
+_Объявлено: [`ThemeQuery.kt:55`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L55)_
+
+#### `getTheme(id: Long): ThemeCollection?`
+
+Get theme collection by id
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+
+_Объявлено: [`ThemeCollectionQuery.kt:56`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L56)_
+
+#### `getThemes(ids: List<Long>): List<Theme>`
+
+Get themes by ids
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `ids` | `List<Long>` | — | — |
+
+_Объявлено: [`ThemeQuery.kt:62`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L62)_
+
+#### `getThemes(ids: List<Long>): List<ThemeCollection>`
+
+Get theme collections by ids
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `ids` | `List<Long>` | — | — |
+
+_Объявлено: [`ThemeCollectionQuery.kt:63`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L63)_
+
+#### `listPersonalThemes(limit: Int = 10, offset: Int = 0): List<Theme>`
+
+List personal themes
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeQuery.kt:21`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L21)_
+
+#### `listPersonalThemes(limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
+
+List personal theme collections
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeCollectionQuery.kt:22`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L22)_
+
+#### `listThemes(limit: Int = 10, offset: Int = 0): List<Theme>`
+
+List themes
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeQuery.kt:39`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L39)_
+
+#### `listThemes(limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
+
+List theme collections
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeCollectionQuery.kt:40`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L40)_
+
+#### `me(): User?`
+
+Get current user
+
+_Объявлено: [`UserQuery.kt:19`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/users/UserQuery.kt#L19)_
+
+#### `searchPersonalThemes(query: String, limit: Int = 10, offset: Int = 0): List<Theme>`
+
+Search personal themes
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `query` | `String` | — | — |
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeQuery.kt:29`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L29)_
+
+#### `searchPersonalThemes(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
+
+Search personal theme collections
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `query` | `String` | — | — |
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeCollectionQuery.kt:30`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L30)_
+
+#### `searchThemes(query: String, limit: Int = 10, offset: Int = 0): List<Theme>`
+
+Search themes
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `query` | `String` | — | — |
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeQuery.kt:46`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L46)_
+
+#### `searchThemes(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
+
+Search theme collections
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `query` | `String` | — | — |
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+_Объявлено: [`ThemeCollectionQuery.kt:47`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L47)_
+
+### Типы
+
+_Только те, на которые ссылаются запросы и мутации._
+
+| Тип | Вид | Содержимое | Описание |
+|---|---|---|---|
+| `AccessPermissions` | type | 3 поля | — |
+| `Measurement` | enum | 5 значений | — |
+| `PageBorder` | type | 8 полей | — |
+| `PageOrientation` | enum | 2 значения | — |
+| `PageParameters` | type | 3 поля | — |
+| `PageSize` | type | 4 поля | — |
+| `Style` | type | 6 полей | — |
+| `StyleDescription` | type | 1 поле | — |
+| `StyleType` | enum | 3 значения | — |
+| `Theme` | type | 9 полей | — |
+| `ThemeCollection` | type | 9 полей | — |
+| `ThemeCollectionParameters` | type | 1 поле | — |
+| `ThemeParameters` | type | 1 поле | — |
+| `Token` | type | 6 полей | — |
+| `TokenAccessRights` | type | 4 поля | — |
+| `User` | type | 11 полей | — |
+| `UserRole` | enum | 2 значения | — |
+
+#### `AccessPermissions` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `read` | `Boolean` | `false` | — |
+| `edit` | `Boolean` | `false` | — |
+| `delete` | `Boolean` | `false` | — |
+
+#### `Measurement` — enum
+
+Значения: `MM`, `CM`, `INCH`, `PT`, `PX`
+
+#### `PageBorder` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `leftValue` | `Float` | `0f` | — |
+| `leftMeasure` | `Measurement` | `Measurement.CM` | — |
+| `rightValue` | `Float` | `0f` | — |
+| `rightMeasure` | `Measurement` | `Measurement.CM` | — |
+| `topValue` | `Float` | `0f` | — |
+| `topMeasure` | `Measurement` | `Measurement.CM` | — |
+| `bottomValue` | `Float` | `0f` | — |
+| `bottomMeasure` | `Measurement` | `Measurement.CM` | — |
+
+#### `PageOrientation` — enum
+
+Значения: `PORTRAIT`, `LANDSCAPE`
+
+#### `PageParameters` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `border` | `PageBorder` | `PageBorder()` | — |
+| `pageSize` | `PageSize` | `PageSize.A4` | — |
+| `pageOrientation` | `PageOrientation` | `PageOrientation.PORTRAIT` | — |
+
+#### `PageSize` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `width` | `Float` | — | — |
+| `widthMeasure` | `Measurement` | — | — |
+| `height` | `Float` | — | — |
+| `heightMeasure` | `Measurement` | — | — |
+
+#### `Style` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `record` | `Record` | — | — |
+| `fields` | `ProjectionFields` | — | — |
+| `id` | `Long` | — | — |
+| `type` | `StyleType` | — | — |
+| `exampleText` | `String` | — | — |
+| `styleDescription` | `StyleDescription` | — | — |
+
+#### `StyleDescription` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `todo` | `Long` | — | — |
+
+#### `StyleType` — enum
+
+Значения: `TRANSFORM`, `RENDER`, `VALIDATION`
+
+#### `Theme` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `record` | `Record` | — | — |
+| `fields` | `ProjectionFields` | — | — |
+| `id` | `Long` | — | — |
+| `name` | `String` | — | — |
+| `isPublic` | `Boolean` | — | — |
+| `parameters` | `ThemeParameters` | — | — |
+| `styles` | `List<Style>` | — | — |
+| `createdAt` | `String` | — | — |
+| `updatedAt` | `String` | — | — |
+
+#### `ThemeCollection` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `record` | `Record` | — | — |
+| `fields` | `ProjectionFields` | — | — |
+| `id` | `Long` | — | — |
+| `name` | `String` | — | — |
+| `isPublic` | `Boolean` | — | — |
+| `parameters` | `ThemeCollectionParameters` | — | — |
+| `themes` | `List<Theme>` | — | — |
+| `createdAt` | `String` | — | — |
+| `updatedAt` | `String` | — | — |
+
+#### `ThemeCollectionParameters` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `todo` | `Long` | — | — |
+
+#### `ThemeParameters` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `page` | `PageParameters` | `PageParameters()` | — |
+
+#### `Token` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `record` | `Record` | — | — |
+| `fields` | `ProjectionFields` | — | — |
+| `id` | `Long` | — | — |
+| `createdAt` | `OffsetDateTime` | — | — |
+| `expiresAt` | `OffsetDateTime` | — | — |
+| `access` | `TokenAccessRights` | — | — |
+
+#### `TokenAccessRights` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `userData` | `AccessPermissions` | `AccessPermissions()` | — |
+| `apiTokens` | `AccessPermissions` | `AccessPermissions()` | — |
+| `jobs` | `AccessPermissions` | `AccessPermissions()` | — |
+| `themes` | `AccessPermissions` | `AccessPermissions()` | — |
+
+#### `User` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `record` | `Record` | — | — |
+| `fields` | `ProjectionFields` | — | — |
+| `id` | `Long` | — | — |
+| `email` | `String` | — | — |
+| `roles` | `Set<UserRole>` | — | — |
+| `roleData` | `List<String?>` | `required("roles")` | — |
+| `createdAt` | `OffsetDateTime` | — | — |
+| `updatedAt` | `OffsetDateTime` | — | — |
+| `tokens` | `Long` | — | — |
+| `lastTokenChangeAt` | `OffsetDateTime` | — | — |
+| `apiTokens` | `List<Token>` | — | — |
+
+#### `UserRole` — enum
+
+Значения: `ADMIN`, `USER`
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
