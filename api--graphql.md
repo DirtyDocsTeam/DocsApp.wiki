@@ -1,22 +1,18 @@
 # GraphQL API
 
-Контракт GraphQL-поверхности: запросы, мутации, их аргументы и типы, достижимые из них. Собирается из кода (MicroProfile GraphQL) или из SDL, если она лежит в артефактах сборки.
+Запросы, мутации и типы, на которые они ссылаются. Кому: веб-клиент и клиенты с гибкими выборками.
 
-_Страница собирается автоматически из кода: `make api-docs` (в CI — шаг workflow `docs → wiki`). Правки в вики перезапишутся: контракт живёт в коде, правила сбора — в [`api-docs.toml`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/api-docs.toml)._
-
-## Сводка
-
-| Источник | Режим сбора | Полей Query/Mutation | Типов |
-|---|---|---|---|
-| Main API Plane | статический разбор | 1 | 0 |
+_Собрано из кода автоматически: `make api-docs` (в CI — шаг workflow `docs → wiki`). Править страницу вручную нет смысла — источник правды это код и [`api-docs.toml`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/api-docs.toml)._
 
 ## Main API Plane
 
-_Источник: статический разбор 3 файлов в `backend/api`._
-
 Основное API приложения: приём и оркестрация задач, стили и темы, задания конвертации.
 
-### Запросы (Query)
+_Откуда данные: код в `backend/api` — 3 файла._
+
+### Запросы
+
+_Читают данные и ничего не меняют._
 
 | Поле | Аргументы | Возвращает | Описание |
 |---|---|---|---|
@@ -26,10 +22,10 @@ _Источник: статический разбор 3 файлов в `backen
 
 Say hello
 
-- **Где объявлен:** [`HelloGraphQLResource.kt:13`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/HelloGraphQLResource.kt#L13)
-
 | Аргумент | Тип | По умолчанию | Описание |
 |---|---|---|---|
 | `name` | `String` | `"World"` | — |
+
+_Объявлено: [`HelloGraphQLResource.kt:13`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/HelloGraphQLResource.kt#L13)_
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
