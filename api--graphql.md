@@ -47,7 +47,11 @@ query GetTheme($id: Long) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters { __typename }
+    styles {
+      id
+      exampleText
+    }
   }
 }
 ```
@@ -77,7 +81,15 @@ query GetThemeCollection($id: Long) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters {
+      todo
+    }
+    themes {
+      id
+      name
+      isPublic
+      createdAt
+    }
   }
 }
 ```
@@ -107,7 +119,15 @@ query GetThemeCollections($ids: List<Long>) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters {
+      todo
+    }
+    themes {
+      id
+      name
+      isPublic
+      createdAt
+    }
   }
 }
 ```
@@ -137,7 +157,11 @@ query GetThemes($ids: List<Long>) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters { __typename }
+    styles {
+      id
+      exampleText
+    }
   }
 }
 ```
@@ -168,7 +192,15 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters {
+      todo
+    }
+    themes {
+      id
+      name
+      isPublic
+      createdAt
+    }
   }
 }
 ```
@@ -200,7 +232,11 @@ query ListPersonalThemes($limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters { __typename }
+    styles {
+      id
+      exampleText
+    }
   }
 }
 ```
@@ -232,7 +268,15 @@ query ListThemeCollections($limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters {
+      todo
+    }
+    themes {
+      id
+      name
+      isPublic
+      createdAt
+    }
   }
 }
 ```
@@ -264,7 +308,11 @@ query ListThemes($limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters { __typename }
+    styles {
+      id
+      exampleText
+    }
   }
 }
 ```
@@ -289,9 +337,13 @@ query Me {
   me {
     id
     email
+    roles
     roleData
-    createdAt
-    updatedAt
+    apiTokens {
+      id
+      createdAt
+      expiresAt
+    }
   }
 }
 ```
@@ -317,7 +369,15 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
     name
     isPublic
     createdAt
-    updatedAt
+    parameters {
+      todo
+    }
+    themes {
+      id
+      name
+      isPublic
+      createdAt
+    }
   }
 }
 ```
@@ -351,7 +411,11 @@ query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters { __typename }
+    styles {
+      id
+      exampleText
+    }
   }
 }
 ```
@@ -385,7 +449,15 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters {
+      todo
+    }
+    themes {
+      id
+      name
+      isPublic
+      createdAt
+    }
   }
 }
 ```
@@ -419,7 +491,11 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
     name
     isPublic
     createdAt
-    updatedAt
+    parameters { __typename }
+    styles {
+      id
+      exampleText
+    }
   }
 }
 ```
