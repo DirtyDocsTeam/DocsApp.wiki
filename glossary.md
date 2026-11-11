@@ -162,11 +162,11 @@ _Сгенерировано автоматически: артефакты ря�
 
 - [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
 
-- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (6.7 КБ)
+- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (7.3 КБ)
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
 
-- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (33.8 КБ)
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (34.0 КБ)
 
 - [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
 

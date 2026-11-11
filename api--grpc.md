@@ -8,8 +8,24 @@ _Собрано из кода автоматически: `make api-docs` (в CI
 
 Основное API приложения: приём и оркестрация задач, стили и темы, задания конвертации.
 
-_Откуда данные: по шаблонам `src/main/proto/**/*.proto`, `src/main/proto/*.proto` в `backend/api` ничего не нашлось._
+_Откуда данные: `.proto` в `backend/api` — 2 файла._
 
-Здесь пока пусто: `.proto` ещё нет. Положите файлы в каталог, покрытый `include` поверхности `grpc` в `api-docs.toml`, и страница соберётся сама.
+### Файл `backend/api/src/main/proto/media.proto`
+
+- **Пакет:** `media`
+- **Синтаксис:** `proto3`
+
+#### Сервис `MediaService`
+
+_Методов не объявлено._
+
+### Файл `backend/api/src/main/proto/worker.proto`
+
+- **Пакет:** `worker`
+- **Синтаксис:** `proto3`
+
+#### Сервис `WorkerService`
+
+_Методов не объявлено._
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
