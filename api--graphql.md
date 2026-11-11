@@ -25,12 +25,12 @@ _Читают данные и ничего не меняют._
 | `listThemeCollections` | limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | List theme collections |
 | `listThemes` | limit: Int = 10, offset: Int = 0 | `List<Theme>` | List themes |
 | `me` | — | `User?` | Get current user |
-| `myJobs` | limit: Int = 10, offset: Int = 0 | `List<JobRequest>` | List my jobs |
-| `myResults` | limit: Int = 10, offset: Int = 0 | `List<JobResult>` | List my results |
+| `myJobs` | limit: Int = 10, offset: Int = 0 | `List<JobRequest>` | List current user jobs |
 | `searchPersonalThemeCollections` | query: String, limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | Search personal theme collections |
 | `searchPersonalThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<Theme>` | Search personal themes |
 | `searchThemeCollections` | query: String, limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | Search theme collections |
 | `searchThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<Theme>` | Search themes |
+| `userResults` | limit: Int = 10, offset: Int = 0 | `List<JobResult>` | List current user results |
 
 #### `getTheme(id: Long): Theme?`
 
@@ -631,7 +631,7 @@ _Объявлено: [`UserQuery.kt:19`](https://github.com/DirtyDocsTeam/DocsAp
 
 #### `myJobs(limit: Int = 10, offset: Int = 0): List<JobRequest>`
 
-List my jobs
+List current user jobs
 
 | Аргумент | Тип | По умолчанию | Описание |
 |---|---|---|---|
@@ -692,6 +692,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -739,6 +743,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -770,6 +778,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -820,6 +846,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -867,6 +897,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -898,6 +932,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -938,6 +990,66 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           createdAt
           updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
         }
         parameters {
           todo
@@ -990,6 +1102,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1037,6 +1153,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1068,6 +1188,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -1118,6 +1256,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1165,6 +1307,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1196,6 +1342,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -1236,6 +1400,66 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           createdAt
           updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
         }
         parameters {
           todo
@@ -1292,6 +1516,169 @@ query MyJobs($limit: Int, $offset: Int) {
         }
         createdAt
         updatedAt
+      }
+      results {
+        id
+        request {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        completedAt
       }
       parameters {
         todo
@@ -1346,6 +1733,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1393,6 +1784,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1424,6 +1819,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -1474,6 +1887,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1521,6 +1938,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1552,6 +1973,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -1592,6 +2031,66 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           createdAt
           updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
         }
         parameters {
           todo
@@ -1644,6 +2143,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1691,6 +2194,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1722,6 +2229,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -1772,6 +2297,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1819,6 +2348,10 @@ query MyJobs($limit: Int, $offset: Int) {
               createdAt
               updatedAt
             }
+            results {
+              id
+              completedAt
+            }
             parameters {
               todo
             }
@@ -1850,6 +2383,24 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             createdAt
             updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
           }
           parameters {
             todo
@@ -1890,6 +2441,66 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           createdAt
           updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
         }
         parameters {
           todo
@@ -1946,6 +2557,169 @@ query MyJobs($limit: Int, $offset: Int) {
         }
         createdAt
         updatedAt
+      }
+      results {
+        id
+        request {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        completedAt
       }
       parameters {
         todo
@@ -2003,6 +2777,425 @@ query MyJobs($limit: Int, $offset: Int) {
       createdAt
       updatedAt
     }
+    results {
+      id
+      request {
+        id
+        parent {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        children {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        processingMedia {
+          isPrivate
+          mimeType
+          path
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        inputType
+        outputType
+        type
+        status
+        theme {
+          id
+          name
+          isPublic
+          parameters {
+            page {
+              pageOrientation
+            }
+          }
+          styles {
+            id
+            type
+            exampleText
+            styleDescription {
+              todo
+            }
+          }
+          createdAt
+          updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
+        }
+        parameters {
+          todo
+        }
+        createdAt
+        updatedAt
+      }
+      media {
+        isPrivate
+        mimeType
+        path
+      }
+      completedAt
+    }
     parameters {
       todo
     }
@@ -2022,697 +3215,6 @@ query MyJobs($limit: Int, $offset: Int) {
 </details>
 
 _Объявлено: [`JobQuery.kt:24`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L24)_
-
-#### `myResults(limit: Int = 10, offset: Int = 0): List<JobResult>`
-
-List my results
-
-| Аргумент | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `limit` | `Int` | `10` | — |
-| `offset` | `Int` | `0` | — |
-
-<details>
-<summary>Пример запроса</summary>
-
-```graphql
-query MyResults($limit: Int, $offset: Int) {
-  myResults(limit: $limit, offset: $offset) {
-    id
-    request {
-      id
-      parent {
-        id
-        parent {
-          id
-          parent {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          children {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          processingMedia {
-            isPrivate
-            mimeType
-            path
-          }
-          media {
-            isPrivate
-            mimeType
-            path
-          }
-          inputType
-          outputType
-          type
-          status
-          theme {
-            id
-            name
-            isPublic
-            styles {
-              id
-              type
-              exampleText
-            }
-            createdAt
-            updatedAt
-          }
-          parameters {
-            todo
-          }
-          createdAt
-          updatedAt
-        }
-        children {
-          id
-          parent {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          children {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          processingMedia {
-            isPrivate
-            mimeType
-            path
-          }
-          media {
-            isPrivate
-            mimeType
-            path
-          }
-          inputType
-          outputType
-          type
-          status
-          theme {
-            id
-            name
-            isPublic
-            styles {
-              id
-              type
-              exampleText
-            }
-            createdAt
-            updatedAt
-          }
-          parameters {
-            todo
-          }
-          createdAt
-          updatedAt
-        }
-        processingMedia {
-          isPrivate
-          mimeType
-          path
-        }
-        media {
-          isPrivate
-          mimeType
-          path
-        }
-        inputType
-        outputType
-        type
-        status
-        theme {
-          id
-          name
-          isPublic
-          parameters {
-            page {
-              pageOrientation
-            }
-          }
-          styles {
-            id
-            type
-            exampleText
-            styleDescription {
-              todo
-            }
-          }
-          createdAt
-          updatedAt
-        }
-        parameters {
-          todo
-        }
-        createdAt
-        updatedAt
-      }
-      children {
-        id
-        parent {
-          id
-          parent {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          children {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          processingMedia {
-            isPrivate
-            mimeType
-            path
-          }
-          media {
-            isPrivate
-            mimeType
-            path
-          }
-          inputType
-          outputType
-          type
-          status
-          theme {
-            id
-            name
-            isPublic
-            styles {
-              id
-              type
-              exampleText
-            }
-            createdAt
-            updatedAt
-          }
-          parameters {
-            todo
-          }
-          createdAt
-          updatedAt
-        }
-        children {
-          id
-          parent {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          children {
-            id
-            parent {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            children {
-              id
-              inputType
-              outputType
-              type
-              status
-              createdAt
-              updatedAt
-            }
-            processingMedia {
-              isPrivate
-              mimeType
-              path
-            }
-            media {
-              isPrivate
-              mimeType
-              path
-            }
-            inputType
-            outputType
-            type
-            status
-            theme {
-              id
-              name
-              isPublic
-              createdAt
-              updatedAt
-            }
-            parameters {
-              todo
-            }
-            createdAt
-            updatedAt
-          }
-          processingMedia {
-            isPrivate
-            mimeType
-            path
-          }
-          media {
-            isPrivate
-            mimeType
-            path
-          }
-          inputType
-          outputType
-          type
-          status
-          theme {
-            id
-            name
-            isPublic
-            styles {
-              id
-              type
-              exampleText
-            }
-            createdAt
-            updatedAt
-          }
-          parameters {
-            todo
-          }
-          createdAt
-          updatedAt
-        }
-        processingMedia {
-          isPrivate
-          mimeType
-          path
-        }
-        media {
-          isPrivate
-          mimeType
-          path
-        }
-        inputType
-        outputType
-        type
-        status
-        theme {
-          id
-          name
-          isPublic
-          parameters {
-            page {
-              pageOrientation
-            }
-          }
-          styles {
-            id
-            type
-            exampleText
-            styleDescription {
-              todo
-            }
-          }
-          createdAt
-          updatedAt
-        }
-        parameters {
-          todo
-        }
-        createdAt
-        updatedAt
-      }
-      processingMedia {
-        isPrivate
-        mimeType
-        path
-      }
-      media {
-        isPrivate
-        mimeType
-        path
-      }
-      inputType
-      outputType
-      type
-      status
-      theme {
-        id
-        name
-        isPublic
-        parameters {
-          page {
-            border {
-              left
-              leftMeasure
-              right
-              rightMeasure
-              top
-              topMeasure
-              bottom
-              bottomMeasure
-            }
-            pageSize {
-              width
-              widthMeasure
-              height
-              heightMeasure
-            }
-            pageOrientation
-          }
-        }
-        styles {
-          id
-          type
-          exampleText
-          styleDescription {
-            todo
-          }
-        }
-        createdAt
-        updatedAt
-      }
-      parameters {
-        todo
-      }
-      createdAt
-      updatedAt
-    }
-    media {
-      isPrivate
-      mimeType
-      path
-    }
-    completedAt
-  }
-}
-```
-
-```json
-{
-  "limit": 42,
-  "offset": 42
-}
-```
-
-</details>
-
-_Объявлено: [`JobQuery.kt:31`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L31)_
 
 #### `searchPersonalThemeCollections(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
 
@@ -2998,6 +3500,1084 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
 
 _Объявлено: [`ThemeQuery.kt:46`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L46)_
 
+#### `userResults(limit: Int = 10, offset: Int = 0): List<JobResult>`
+
+List current user results
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `limit` | `Int` | `10` | — |
+| `offset` | `Int` | `0` | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+query UserResults($limit: Int, $offset: Int) {
+  userResults(limit: $limit, offset: $offset) {
+    id
+    request {
+      id
+      parent {
+        id
+        parent {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        children {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        processingMedia {
+          isPrivate
+          mimeType
+          path
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        inputType
+        outputType
+        type
+        status
+        theme {
+          id
+          name
+          isPublic
+          parameters {
+            page {
+              pageOrientation
+            }
+          }
+          styles {
+            id
+            type
+            exampleText
+            styleDescription {
+              todo
+            }
+          }
+          createdAt
+          updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
+        }
+        parameters {
+          todo
+        }
+        createdAt
+        updatedAt
+      }
+      children {
+        id
+        parent {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        children {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        processingMedia {
+          isPrivate
+          mimeType
+          path
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        inputType
+        outputType
+        type
+        status
+        theme {
+          id
+          name
+          isPublic
+          parameters {
+            page {
+              pageOrientation
+            }
+          }
+          styles {
+            id
+            type
+            exampleText
+            styleDescription {
+              todo
+            }
+          }
+          createdAt
+          updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
+        }
+        parameters {
+          todo
+        }
+        createdAt
+        updatedAt
+      }
+      processingMedia {
+        isPrivate
+        mimeType
+        path
+      }
+      media {
+        isPrivate
+        mimeType
+        path
+      }
+      inputType
+      outputType
+      type
+      status
+      theme {
+        id
+        name
+        isPublic
+        parameters {
+          page {
+            border {
+              left
+              leftMeasure
+              right
+              rightMeasure
+              top
+              topMeasure
+              bottom
+              bottomMeasure
+            }
+            pageSize {
+              width
+              widthMeasure
+              height
+              heightMeasure
+            }
+            pageOrientation
+          }
+        }
+        styles {
+          id
+          type
+          exampleText
+          styleDescription {
+            todo
+          }
+        }
+        createdAt
+        updatedAt
+      }
+      results {
+        id
+        request {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        completedAt
+      }
+      parameters {
+        todo
+      }
+      createdAt
+      updatedAt
+    }
+    media {
+      isPrivate
+      mimeType
+      path
+    }
+    completedAt
+  }
+}
+```
+
+```json
+{
+  "limit": 42,
+  "offset": 42
+}
+```
+
+</details>
+
+_Объявлено: [`JobQuery.kt:31`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L31)_
+
 ### Типы
 
 _Только те, на которые ссылаются запросы и мутации._
@@ -3006,7 +4586,7 @@ _Только те, на которые ссылаются запросы и м�
 |---|---|---|---|
 | `AccessPermissions` | type | 3 поля | — |
 | `JobParameters` | type | 1 поле | — |
-| `JobRequest` | type | 13 полей | — |
+| `JobRequest` | type | 14 полей | — |
 | `JobResult` | type | 4 поля | — |
 | `JobStatus` | enum | 10 значений | — |
 | `JobType` | enum | 3 значения | — |
@@ -3056,6 +4636,7 @@ _Только те, на которые ссылаются запросы и м�
 | `type` | `JobType` | — | — |
 | `status` | `JobStatus` | — | — |
 | `theme` | `Theme` | — | — |
+| `results` | `List<JobResult>` | — | — |
 | `parameters` | `JobParameters` | — | — |
 | `createdAt` | `OffsetDateTime` | — | — |
 | `updatedAt` | `OffsetDateTime` | — | — |
