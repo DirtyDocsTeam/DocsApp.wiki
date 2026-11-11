@@ -550,13 +550,13 @@ _Только те, на которые ссылаются запросы и м�
 
 | Поле | Тип | По умолчанию | Описание |
 |---|---|---|---|
-| `leftValue` | `Float` | `0f` | — |
+| `left` | `Float` | `0f` | — |
 | `leftMeasure` | `Measurement` | `Measurement.CM` | — |
-| `rightValue` | `Float` | `0f` | — |
+| `right` | `Float` | `0f` | — |
 | `rightMeasure` | `Measurement` | `Measurement.CM` | — |
-| `topValue` | `Float` | `0f` | — |
+| `top` | `Float` | `0f` | — |
 | `topMeasure` | `Measurement` | `Measurement.CM` | — |
-| `bottomValue` | `Float` | `0f` | — |
+| `bottom` | `Float` | `0f` | — |
 | `bottomMeasure` | `Measurement` | `Measurement.CM` | — |
 
 #### `PageOrientation` — enum
