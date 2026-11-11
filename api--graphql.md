@@ -46,12 +46,37 @@ query GetTheme($id: Long) {
     id
     name
     isPublic
-    createdAt
-    parameters { __typename }
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
     styles {
       id
+      type
       exampleText
+      styleDescription {
+        todo
+      }
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -80,7 +105,6 @@ query GetThemeCollection($id: Long) {
     id
     name
     isPublic
-    createdAt
     parameters {
       todo
     }
@@ -88,8 +112,40 @@ query GetThemeCollection($id: Long) {
       id
       name
       isPublic
+      parameters {
+        page {
+          border {
+            left
+            leftMeasure
+            right
+            rightMeasure
+            top
+            topMeasure
+            bottom
+            bottomMeasure
+          }
+          pageSize {
+            width
+            widthMeasure
+            height
+            heightMeasure
+          }
+          pageOrientation
+        }
+      }
+      styles {
+        id
+        type
+        exampleText
+        styleDescription {
+          todo
+        }
+      }
       createdAt
+      updatedAt
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -118,7 +174,6 @@ query GetThemeCollections($ids: List<Long>) {
     id
     name
     isPublic
-    createdAt
     parameters {
       todo
     }
@@ -126,8 +181,40 @@ query GetThemeCollections($ids: List<Long>) {
       id
       name
       isPublic
+      parameters {
+        page {
+          border {
+            left
+            leftMeasure
+            right
+            rightMeasure
+            top
+            topMeasure
+            bottom
+            bottomMeasure
+          }
+          pageSize {
+            width
+            widthMeasure
+            height
+            heightMeasure
+          }
+          pageOrientation
+        }
+      }
+      styles {
+        id
+        type
+        exampleText
+        styleDescription {
+          todo
+        }
+      }
       createdAt
+      updatedAt
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -156,12 +243,37 @@ query GetThemes($ids: List<Long>) {
     id
     name
     isPublic
-    createdAt
-    parameters { __typename }
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
     styles {
       id
+      type
       exampleText
+      styleDescription {
+        todo
+      }
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -191,7 +303,6 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
     parameters {
       todo
     }
@@ -199,8 +310,40 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
       id
       name
       isPublic
+      parameters {
+        page {
+          border {
+            left
+            leftMeasure
+            right
+            rightMeasure
+            top
+            topMeasure
+            bottom
+            bottomMeasure
+          }
+          pageSize {
+            width
+            widthMeasure
+            height
+            heightMeasure
+          }
+          pageOrientation
+        }
+      }
+      styles {
+        id
+        type
+        exampleText
+        styleDescription {
+          todo
+        }
+      }
       createdAt
+      updatedAt
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -231,12 +374,37 @@ query ListPersonalThemes($limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
-    parameters { __typename }
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
     styles {
       id
+      type
       exampleText
+      styleDescription {
+        todo
+      }
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -267,7 +435,6 @@ query ListThemeCollections($limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
     parameters {
       todo
     }
@@ -275,8 +442,40 @@ query ListThemeCollections($limit: Int, $offset: Int) {
       id
       name
       isPublic
+      parameters {
+        page {
+          border {
+            left
+            leftMeasure
+            right
+            rightMeasure
+            top
+            topMeasure
+            bottom
+            bottomMeasure
+          }
+          pageSize {
+            width
+            widthMeasure
+            height
+            heightMeasure
+          }
+          pageOrientation
+        }
+      }
+      styles {
+        id
+        type
+        exampleText
+        styleDescription {
+          todo
+        }
+      }
       createdAt
+      updatedAt
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -307,12 +506,37 @@ query ListThemes($limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
-    parameters { __typename }
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
     styles {
       id
+      type
       exampleText
+      styleDescription {
+        todo
+      }
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -339,10 +563,36 @@ query Me {
     email
     roles
     roleData
+    createdAt
+    updatedAt
+    tokens
+    lastTokenChangeAt
     apiTokens {
       id
       createdAt
       expiresAt
+      access {
+        userData {
+          read
+          edit
+          delete
+        }
+        apiTokens {
+          read
+          edit
+          delete
+        }
+        jobs {
+          read
+          edit
+          delete
+        }
+        themes {
+          read
+          edit
+          delete
+        }
+      }
     }
   }
 }
@@ -368,7 +618,6 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
     id
     name
     isPublic
-    createdAt
     parameters {
       todo
     }
@@ -376,8 +625,40 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
       id
       name
       isPublic
+      parameters {
+        page {
+          border {
+            left
+            leftMeasure
+            right
+            rightMeasure
+            top
+            topMeasure
+            bottom
+            bottomMeasure
+          }
+          pageSize {
+            width
+            widthMeasure
+            height
+            heightMeasure
+          }
+          pageOrientation
+        }
+      }
+      styles {
+        id
+        type
+        exampleText
+        styleDescription {
+          todo
+        }
+      }
       createdAt
+      updatedAt
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -410,12 +691,37 @@ query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
-    parameters { __typename }
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
     styles {
       id
+      type
       exampleText
+      styleDescription {
+        todo
+      }
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -448,7 +754,6 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
     parameters {
       todo
     }
@@ -456,8 +761,40 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
       id
       name
       isPublic
+      parameters {
+        page {
+          border {
+            left
+            leftMeasure
+            right
+            rightMeasure
+            top
+            topMeasure
+            bottom
+            bottomMeasure
+          }
+          pageSize {
+            width
+            widthMeasure
+            height
+            heightMeasure
+          }
+          pageOrientation
+        }
+      }
+      styles {
+        id
+        type
+        exampleText
+        styleDescription {
+          todo
+        }
+      }
       createdAt
+      updatedAt
     }
+    createdAt
+    updatedAt
   }
 }
 ```
@@ -490,12 +827,37 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
     id
     name
     isPublic
-    createdAt
-    parameters { __typename }
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
     styles {
       id
+      type
       exampleText
+      styleDescription {
+        todo
+      }
     }
+    createdAt
+    updatedAt
   }
 }
 ```
