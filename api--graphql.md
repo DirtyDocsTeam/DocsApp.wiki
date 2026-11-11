@@ -40,7 +40,8 @@ Get theme by id
 |---|---|---|---|
 | `id` | `Long` | — | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query GetTheme($id: Long) {
@@ -89,6 +90,8 @@ query GetTheme($id: Long) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeQuery.kt:55`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L55)_
 
 #### `getThemeCollection(id: Long): ThemeCollection?`
@@ -99,7 +102,8 @@ Get theme collection by id
 |---|---|---|---|
 | `id` | `Long` | — | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query GetThemeCollection($id: Long) {
@@ -158,6 +162,8 @@ query GetThemeCollection($id: Long) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeCollectionQuery.kt:56`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L56)_
 
 #### `getThemeCollections(ids: List<Long>): List<ThemeCollection>`
@@ -168,7 +174,8 @@ Get theme collections by ids
 |---|---|---|---|
 | `ids` | `List<Long>` | — | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query GetThemeCollections($ids: List<Long>) {
@@ -227,6 +234,8 @@ query GetThemeCollections($ids: List<Long>) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeCollectionQuery.kt:63`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L63)_
 
 #### `getThemes(ids: List<Long>): List<Theme>`
@@ -237,7 +246,8 @@ Get themes by ids
 |---|---|---|---|
 | `ids` | `List<Long>` | — | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query GetThemes($ids: List<Long>) {
@@ -286,6 +296,8 @@ query GetThemes($ids: List<Long>) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeQuery.kt:62`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L62)_
 
 #### `listPersonalThemeCollections(limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
@@ -297,7 +309,8 @@ List personal theme collections
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query ListPersonalThemeCollections($limit: Int, $offset: Int) {
@@ -357,6 +370,8 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeCollectionQuery.kt:22`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L22)_
 
 #### `listPersonalThemes(limit: Int = 10, offset: Int = 0): List<Theme>`
@@ -368,7 +383,8 @@ List personal themes
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query ListPersonalThemes($limit: Int, $offset: Int) {
@@ -418,6 +434,8 @@ query ListPersonalThemes($limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeQuery.kt:21`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L21)_
 
 #### `listThemeCollections(limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
@@ -429,7 +447,8 @@ List theme collections
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query ListThemeCollections($limit: Int, $offset: Int) {
@@ -489,6 +508,8 @@ query ListThemeCollections($limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeCollectionQuery.kt:40`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L40)_
 
 #### `listThemes(limit: Int = 10, offset: Int = 0): List<Theme>`
@@ -500,7 +521,8 @@ List themes
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query ListThemes($limit: Int, $offset: Int) {
@@ -550,13 +572,16 @@ query ListThemes($limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeQuery.kt:39`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L39)_
 
 #### `me(): User?`
 
 Get current user
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query Me {
@@ -600,6 +625,8 @@ query Me {
 }
 ```
 
+</details>
+
 _Объявлено: [`UserQuery.kt:19`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/users/UserQuery.kt#L19)_
 
 #### `myJobs(limit: Int = 10, offset: Int = 0): List<JobRequest>`
@@ -611,7 +638,8 @@ List my jobs
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query MyJobs($limit: Int, $offset: Int) {
@@ -1991,6 +2019,8 @@ query MyJobs($limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`JobQuery.kt:24`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L24)_
 
 #### `myResults(limit: Int = 10, offset: Int = 0): List<JobResult>`
@@ -2002,7 +2032,8 @@ List my results
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query MyResults($limit: Int, $offset: Int) {
@@ -2679,6 +2710,8 @@ query MyResults($limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`JobQuery.kt:31`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L31)_
 
 #### `searchPersonalThemeCollections(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
@@ -2691,7 +2724,8 @@ Search personal theme collections
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) {
@@ -2752,6 +2786,8 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeCollectionQuery.kt:30`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L30)_
 
 #### `searchPersonalThemes(query: String, limit: Int = 10, offset: Int = 0): List<Theme>`
@@ -2764,7 +2800,8 @@ Search personal themes
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
@@ -2815,6 +2852,8 @@ query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeQuery.kt:29`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L29)_
 
 #### `searchThemeCollections(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
@@ -2827,7 +2866,8 @@ Search theme collections
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
@@ -2888,6 +2928,8 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
 }
 ```
 
+</details>
+
 _Объявлено: [`ThemeCollectionQuery.kt:47`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L47)_
 
 #### `searchThemes(query: String, limit: Int = 10, offset: Int = 0): List<Theme>`
@@ -2900,7 +2942,8 @@ Search themes
 | `limit` | `Int` | `10` | — |
 | `offset` | `Int` | `0` | — |
 
-**Пример запроса:**
+<details>
+<summary>Пример запроса</summary>
 
 ```graphql
 query SearchThemes($query: String, $limit: Int, $offset: Int) {
@@ -2950,6 +2993,8 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
   "offset": 42
 }
 ```
+
+</details>
 
 _Объявлено: [`ThemeQuery.kt:46`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L46)_
 
