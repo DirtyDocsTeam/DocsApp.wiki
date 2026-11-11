@@ -78,12 +78,13 @@ C4-диаграмма — источник правды; ниже — где о�
 
 ## Модель данных
 
-Диаграмма — на отдельной странице: **[ERD: модель данных](design--erd)** (Mermaid, рендерится в GitHub
-и вики). Сейчас это 12 таблиц и 15 внешних ключей.
+Диаграмма — на отдельной странице: **[ERD: модель данных](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg)** (локально сгенерированная
+SVG с автоматической раскладкой). Текстовый вариант — [erd.md](design--erd) (Mermaid для GitHub и вики).
+Сейчас это 12 таблиц и 15 внешних ключей.
 
 Схема живёт в Liquibase-чанжлоге `backend/api/src/main/resources/db/changelog/`: из него собираются
-и [`db.sql`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) (`make db-schema`), и [`erd.md`](design--erd) (`make db-erd`). Оба артефакта
-производные: правки вносим в чанжлог, `make db-check` в CI ловит расхождение.
+и [`db.sql`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) (`make db-schema`), и [`schema.svg`](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg) с [`erd.md`](design--erd)
+(`make db-erd`). Все артефакты производные: правки вносим в чанжлог, `make db-check` в CI ловит расхождение.
 
 ## Открытые вопросы
 
@@ -92,5 +93,15 @@ C4-диаграмма — источник правды; ниже — где о�
 1. **Хранилище и выдача ссылок.** C4 отдаёт доступ через S3 Gateway Plane; в схеме остаются строковые пути `storage_path`/`public_path`. Определить ключи объектов, TTL подписанных ссылок и область их действия (job + tenant).
 2. **Внешняя LLM.** Вызовы `WorkerG-N` → DeepSeek требуют согласия, минимизации данных, редакции и утверждённого правового основания; по умолчанию документы туда не отправляются.
 3. **Публикация REST-контракта.** Поверхности разделены (REST — внешним клиентам, GraphQL — SPA), но публикуемого OpenAPI-контракта пока нет: `documentation/api/` — снимок того, что объявляет код.
+
+---
+
+<a id="files"></a>
+
+### Файлы в этой папке
+
+_Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
+
+- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

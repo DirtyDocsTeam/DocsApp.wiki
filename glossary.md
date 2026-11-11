@@ -164,6 +164,10 @@ _Сгенерировано автоматически: артефакты ря�
 
 - [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (6.7 КБ)
 
+- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
+
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (33.8 КБ)
+
 - [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

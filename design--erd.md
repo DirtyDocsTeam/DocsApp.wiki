@@ -148,4 +148,8 @@ _Сгенерировано автоматически: артефакты ря�
 
 - [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
 
+- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
+
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (33.8 КБ)
+
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
