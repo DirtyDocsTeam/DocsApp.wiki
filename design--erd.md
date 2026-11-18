@@ -16,7 +16,11 @@
 | Ребёнок | Колонка | Родитель | Колонка | Обязательная |
 |---|---|---|---|---|
 | `api_tokens` | `user_id` | `users` | `id` | да |
+| `domain_event_outbox` | `owner_user_id` | `users` | `id` | нет |
 | `job_events` | `job_id` | `job_request` | `id` | да |
+| `job_expected_media` | `request_id` | `job_request` | `id` | да |
+| `job_expected_media` | `user_id` | `users` | `id` | да |
+| `job_expected_media` | `media_id` | `media` | `id` | нет |
 | `job_media` | `request_id` | `job_request` | `id` | да |
 | `job_media` | `media_id` | `media` | `id` | да |
 | `job_request` | `parent_request_id` | `job_request` | `id` | нет |
@@ -39,7 +43,7 @@
 
 _Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
 
-- [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) — исходник draw.io (34.0 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
+- [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) — исходник draw.io (35.7 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
 
 - [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
 

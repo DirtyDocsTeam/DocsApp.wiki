@@ -8,7 +8,7 @@ _Собрано из кода автоматически: `make api-docs` (в CI
 
 Основное API приложения: приём и оркестрация задач, стили и темы, задания конвертации.
 
-_Откуда данные: код в `backend/api` — 38 файлов._
+_Откуда данные: код в `backend/api` — 62 файла._
 
 ### Запросы
 
@@ -20,12 +20,14 @@ _Читают данные и ничего не меняют._
 | `getThemeCollection` | id: Long | `ThemeCollection?` | Get theme collection by id |
 | `getThemeCollections` | ids: List<Long> | `List<ThemeCollection>` | Get theme collections by ids |
 | `getThemes` | ids: List<Long> | `List<Theme>` | Get themes by ids |
+| `jobMedia` | id: Long | `Media?` | Get an input media artifact by id |
 | `listPersonalThemeCollections` | limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | List personal theme collections |
 | `listPersonalThemes` | limit: Int = 10, offset: Int = 0 | `List<Theme>` | List personal themes |
 | `listThemeCollections` | limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | List theme collections |
 | `listThemes` | limit: Int = 10, offset: Int = 0 | `List<Theme>` | List themes |
 | `me` | — | `User?` | Get current user |
 | `myJobs` | limit: Int = 10, offset: Int = 0 | `List<JobRequest>` | List current user jobs |
+| `resultMedia` | id: Long | `Media?` | Get an output media artifact by id |
 | `searchPersonalThemeCollections` | query: String, limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | Search personal theme collections |
 | `searchPersonalThemes` | query: String, limit: Int = 10, offset: Int = 0 | `List<Theme>` | Search personal themes |
 | `searchThemeCollections` | query: String, limit: Int = 10, offset: Int = 0 | `List<ThemeCollection>` | Search theme collections |
@@ -75,7 +77,7 @@ query GetTheme($id: Long) {
       type
       exampleText
       styleDescription {
-        todo
+        raw
       }
     }
     createdAt
@@ -92,7 +94,7 @@ query GetTheme($id: Long) {
 
 </details>
 
-_Объявлено: [`ThemeQuery.kt:55`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L55)_
+_Объявлено: [`ThemeQuery.kt:61`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L61)_
 
 #### `getThemeCollection(id: Long): ThemeCollection?`
 
@@ -144,7 +146,7 @@ query GetThemeCollection($id: Long) {
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -164,7 +166,7 @@ query GetThemeCollection($id: Long) {
 
 </details>
 
-_Объявлено: [`ThemeCollectionQuery.kt:56`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L56)_
+_Объявлено: [`ThemeCollectionQuery.kt:62`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L62)_
 
 #### `getThemeCollections(ids: List<Long>): List<ThemeCollection>`
 
@@ -216,7 +218,7 @@ query GetThemeCollections($ids: List<Long>) {
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -236,7 +238,7 @@ query GetThemeCollections($ids: List<Long>) {
 
 </details>
 
-_Объявлено: [`ThemeCollectionQuery.kt:63`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L63)_
+_Объявлено: [`ThemeCollectionQuery.kt:70`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L70)_
 
 #### `getThemes(ids: List<Long>): List<Theme>`
 
@@ -281,7 +283,7 @@ query GetThemes($ids: List<Long>) {
       type
       exampleText
       styleDescription {
-        todo
+        raw
       }
     }
     createdAt
@@ -298,7 +300,38 @@ query GetThemes($ids: List<Long>) {
 
 </details>
 
-_Объявлено: [`ThemeQuery.kt:62`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L62)_
+_Объявлено: [`ThemeQuery.kt:69`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L69)_
+
+#### `jobMedia(id: Long): Media?`
+
+Get an input media artifact by id
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+query JobMedia($id: Long) {
+  jobMedia(id: $id) {
+    isPrivate
+    mimeType
+    path
+  }
+}
+```
+
+```json
+{
+  "id": 42
+}
+```
+
+</details>
+
+_Объявлено: [`MediaQuery.kt:21`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/media/MediaQuery.kt#L21)_
 
 #### `listPersonalThemeCollections(limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
 
@@ -351,7 +384,7 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -372,7 +405,7 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeCollectionQuery.kt:22`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L22)_
+_Объявлено: [`ThemeCollectionQuery.kt:24`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L24)_
 
 #### `listPersonalThemes(limit: Int = 10, offset: Int = 0): List<Theme>`
 
@@ -418,7 +451,7 @@ query ListPersonalThemes($limit: Int, $offset: Int) {
       type
       exampleText
       styleDescription {
-        todo
+        raw
       }
     }
     createdAt
@@ -436,7 +469,7 @@ query ListPersonalThemes($limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeQuery.kt:21`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L21)_
+_Объявлено: [`ThemeQuery.kt:23`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L23)_
 
 #### `listThemeCollections(limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
 
@@ -489,7 +522,7 @@ query ListThemeCollections($limit: Int, $offset: Int) {
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -510,7 +543,7 @@ query ListThemeCollections($limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeCollectionQuery.kt:40`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L40)_
+_Объявлено: [`ThemeCollectionQuery.kt:44`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L44)_
 
 #### `listThemes(limit: Int = 10, offset: Int = 0): List<Theme>`
 
@@ -556,7 +589,7 @@ query ListThemes($limit: Int, $offset: Int) {
       type
       exampleText
       styleDescription {
-        todo
+        raw
       }
     }
     createdAt
@@ -574,7 +607,7 @@ query ListThemes($limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeQuery.kt:39`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L39)_
+_Объявлено: [`ThemeQuery.kt:43`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L43)_
 
 #### `me(): User?`
 
@@ -627,7 +660,7 @@ query Me {
 
 </details>
 
-_Объявлено: [`UserQuery.kt:19`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/users/UserQuery.kt#L19)_
+_Объявлено: [`UserQuery.kt:21`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/users/UserQuery.kt#L21)_
 
 #### `myJobs(limit: Int = 10, offset: Int = 0): List<JobRequest>`
 
@@ -985,7 +1018,7 @@ query MyJobs($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -1395,7 +1428,7 @@ query MyJobs($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -1511,7 +1544,7 @@ query MyJobs($limit: Int, $offset: Int) {
           type
           exampleText
           styleDescription {
-            todo
+            raw
           }
         }
         createdAt
@@ -2026,7 +2059,7 @@ query MyJobs($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -2436,7 +2469,7 @@ query MyJobs($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -2552,7 +2585,7 @@ query MyJobs($limit: Int, $offset: Int) {
           type
           exampleText
           styleDescription {
-            todo
+            raw
           }
         }
         createdAt
@@ -2771,7 +2804,7 @@ query MyJobs($limit: Int, $offset: Int) {
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -3117,7 +3150,7 @@ query MyJobs($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -3214,7 +3247,38 @@ query MyJobs($limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`JobQuery.kt:24`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L24)_
+_Объявлено: [`JobQuery.kt:26`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L26)_
+
+#### `resultMedia(id: Long): Media?`
+
+Get an output media artifact by id
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+query ResultMedia($id: Long) {
+  resultMedia(id: $id) {
+    isPrivate
+    mimeType
+    path
+  }
+}
+```
+
+```json
+{
+  "id": 42
+}
+```
+
+</details>
+
+_Объявлено: [`MediaQuery.kt:29`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/media/MediaQuery.kt#L29)_
 
 #### `searchPersonalThemeCollections(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
 
@@ -3268,7 +3332,7 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -3290,7 +3354,7 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
 
 </details>
 
-_Объявлено: [`ThemeCollectionQuery.kt:30`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L30)_
+_Объявлено: [`ThemeCollectionQuery.kt:33`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L33)_
 
 #### `searchPersonalThemes(query: String, limit: Int = 10, offset: Int = 0): List<Theme>`
 
@@ -3337,7 +3401,7 @@ query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
       type
       exampleText
       styleDescription {
-        todo
+        raw
       }
     }
     createdAt
@@ -3356,7 +3420,7 @@ query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeQuery.kt:29`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L29)_
+_Объявлено: [`ThemeQuery.kt:32`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L32)_
 
 #### `searchThemeCollections(query: String, limit: Int = 10, offset: Int = 0): List<ThemeCollection>`
 
@@ -3410,7 +3474,7 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
         type
         exampleText
         styleDescription {
-          todo
+          raw
         }
       }
       createdAt
@@ -3432,7 +3496,7 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeCollectionQuery.kt:47`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L47)_
+_Объявлено: [`ThemeCollectionQuery.kt:52`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionQuery.kt#L52)_
 
 #### `searchThemes(query: String, limit: Int = 10, offset: Int = 0): List<Theme>`
 
@@ -3479,7 +3543,7 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
       type
       exampleText
       styleDescription {
-        todo
+        raw
       }
     }
     createdAt
@@ -3498,7 +3562,7 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`ThemeQuery.kt:46`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L46)_
+_Объявлено: [`ThemeQuery.kt:51`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeQuery.kt#L51)_
 
 #### `userResults(limit: Int = 10, offset: Int = 0): List<JobResult>`
 
@@ -3856,7 +3920,7 @@ query UserResults($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -4266,7 +4330,7 @@ query UserResults($limit: Int, $offset: Int) {
             type
             exampleText
             styleDescription {
-              todo
+              raw
             }
           }
           createdAt
@@ -4382,7 +4446,7 @@ query UserResults($limit: Int, $offset: Int) {
           type
           exampleText
           styleDescription {
-            todo
+            raw
           }
         }
         createdAt
@@ -4576,7 +4640,1621 @@ query UserResults($limit: Int, $offset: Int) {
 
 </details>
 
-_Объявлено: [`JobQuery.kt:31`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L31)_
+_Объявлено: [`JobQuery.kt:34`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobQuery.kt#L34)_
+
+### Мутации
+
+_Меняют состояние._
+
+| Поле | Аргументы | Возвращает | Описание |
+|---|---|---|---|
+| `addThemeToCollection` | collectionId: Long, themeId: Long | `Boolean` | Add a theme when the collection and theme owner both have administrative collection access |
+| `createJob` | input: CreateJobInput | `CreateJobResult` | Create a job and report media hashes that the gateway must upload |
+| `createStyle` | themeId: Long, type: StyleType, exampleText: String, dataJson: String | `Style` | Create a style in an editable theme |
+| `createTheme` | name: String, isPublic: Boolean, parameters: ThemeParameters | `Theme` | Create a theme owned by the current user |
+| `createThemeInCollection` | collectionId: Long, name: String, isPublic: Boolean, parameters: ThemeParameters | `Theme` | Create a theme owned by the current user and link it to an administrable collection |
+| `deleteJob` | externalId: String | `Boolean` | Logically delete a current user's job and cancel it when it is not terminal |
+| `deleteStyle` | id: Long | `Boolean` | Delete a style from an editable theme |
+| `deleteTheme` | id: Long | `Boolean` | Logically delete an owned theme |
+| `leaveThemeCollection` | collectionId: Long, themeId: Long | `Boolean` | Detach the current owner's theme from a collection without deleting the theme |
+| `removeThemeFromCollection` | collectionId: Long, themeId: Long | `Boolean` | Detach a theme as the collection owner or the theme's direct owner |
+| `updateStyle` | id: Long, type: StyleType, exampleText: String, dataJson: String | `Style` | Replace a style in an editable theme |
+| `updateTheme` | id: Long, expectedUpdatedAt: OffsetDateTime, name: String, isPublic: Boolean, parameters: ThemeParameters | `Theme` | Update an owned theme when its version matches |
+
+#### `addThemeToCollection(collectionId: Long, themeId: Long): Boolean`
+
+Add a theme when the collection and theme owner both have administrative collection access
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `collectionId` | `Long` | — | — |
+| `themeId` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation AddThemeToCollection($collectionId: Long, $themeId: Long) {
+  addThemeToCollection(collectionId: $collectionId, themeId: $themeId) {
+    __typename
+  }
+}
+```
+
+```json
+{
+  "collectionId": 42,
+  "themeId": 42
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeCollectionMutation.kt:38`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionMutation.kt#L38)_
+
+#### `createJob(input: CreateJobInput): CreateJobResult`
+
+Create a job and report media hashes that the gateway must upload
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `input` | `CreateJobInput` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation CreateJob($input: CreateJobInput) {
+  createJob(input: $input) {
+    job {
+      id
+      parent {
+        id
+        parent {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        children {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        processingMedia {
+          isPrivate
+          mimeType
+          path
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        inputType
+        outputType
+        type
+        status
+        theme {
+          id
+          name
+          isPublic
+          parameters {
+            page {
+              pageOrientation
+            }
+          }
+          styles {
+            id
+            type
+            exampleText
+            styleDescription {
+              raw
+            }
+          }
+          createdAt
+          updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
+        }
+        parameters {
+          todo
+        }
+        createdAt
+        updatedAt
+      }
+      children {
+        id
+        parent {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        children {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        processingMedia {
+          isPrivate
+          mimeType
+          path
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        inputType
+        outputType
+        type
+        status
+        theme {
+          id
+          name
+          isPublic
+          parameters {
+            page {
+              pageOrientation
+            }
+          }
+          styles {
+            id
+            type
+            exampleText
+            styleDescription {
+              raw
+            }
+          }
+          createdAt
+          updatedAt
+        }
+        results {
+          id
+          request {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          completedAt
+        }
+        parameters {
+          todo
+        }
+        createdAt
+        updatedAt
+      }
+      processingMedia {
+        isPrivate
+        mimeType
+        path
+      }
+      media {
+        isPrivate
+        mimeType
+        path
+      }
+      inputType
+      outputType
+      type
+      status
+      theme {
+        id
+        name
+        isPublic
+        parameters {
+          page {
+            border {
+              left
+              leftMeasure
+              right
+              rightMeasure
+              top
+              topMeasure
+              bottom
+              bottomMeasure
+            }
+            pageSize {
+              width
+              widthMeasure
+              height
+              heightMeasure
+            }
+            pageOrientation
+          }
+        }
+        styles {
+          id
+          type
+          exampleText
+          styleDescription {
+            raw
+          }
+        }
+        createdAt
+        updatedAt
+      }
+      results {
+        id
+        request {
+          id
+          parent {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          children {
+            id
+            parent {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            children {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            processingMedia {
+              isPrivate
+              mimeType
+              path
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            inputType
+            outputType
+            type
+            status
+            theme {
+              id
+              name
+              isPublic
+              createdAt
+              updatedAt
+            }
+            results {
+              id
+              completedAt
+            }
+            parameters {
+              todo
+            }
+            createdAt
+            updatedAt
+          }
+          processingMedia {
+            isPrivate
+            mimeType
+            path
+          }
+          media {
+            isPrivate
+            mimeType
+            path
+          }
+          inputType
+          outputType
+          type
+          status
+          theme {
+            id
+            name
+            isPublic
+            styles {
+              id
+              type
+              exampleText
+            }
+            createdAt
+            updatedAt
+          }
+          results {
+            id
+            request {
+              id
+              inputType
+              outputType
+              type
+              status
+              createdAt
+              updatedAt
+            }
+            media {
+              isPrivate
+              mimeType
+              path
+            }
+            completedAt
+          }
+          parameters {
+            todo
+          }
+          createdAt
+          updatedAt
+        }
+        media {
+          isPrivate
+          mimeType
+          path
+        }
+        completedAt
+      }
+      parameters {
+        todo
+      }
+      createdAt
+      updatedAt
+    }
+    missingMediaHashes
+  }
+}
+```
+
+```json
+{
+  "input": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`JobMutation.kt:44`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L44)_
+
+#### `createStyle(themeId: Long, type: StyleType, exampleText: String, dataJson: String): Style`
+
+Create a style in an editable theme
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `themeId` | `Long` | — | — |
+| `type` | `StyleType` | — | — |
+| `exampleText` | `String` | — | — |
+| `dataJson` | `String` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation CreateStyle($themeId: Long, $type: StyleType, $exampleText: String, $dataJson: String) {
+  createStyle(themeId: $themeId, type: $type, exampleText: $exampleText, dataJson: $dataJson) {
+    id
+    type
+    exampleText
+    styleDescription {
+      raw
+    }
+  }
+}
+```
+
+```json
+{
+  "themeId": 42,
+  "type": "example",
+  "exampleText": "example",
+  "dataJson": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`StyleMutation.kt:32`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/styles/StyleMutation.kt#L32)_
+
+#### `createTheme(name: String, isPublic: Boolean, parameters: ThemeParameters): Theme`
+
+Create a theme owned by the current user
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `name` | `String` | — | — |
+| `isPublic` | `Boolean` | — | — |
+| `parameters` | `ThemeParameters` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation CreateTheme($name: String, $isPublic: Boolean, $parameters: ThemeParameters) {
+  createTheme(name: $name, isPublic: $isPublic, parameters: $parameters) {
+    id
+    name
+    isPublic
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
+    styles {
+      id
+      type
+      exampleText
+      styleDescription {
+        raw
+      }
+    }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+```json
+{
+  "name": "example",
+  "isPublic": true,
+  "parameters": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeMutation.kt:34`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeMutation.kt#L34)_
+
+#### `createThemeInCollection(collectionId: Long, name: String, isPublic: Boolean, parameters: ThemeParameters): Theme`
+
+Create a theme owned by the current user and link it to an administrable collection
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `collectionId` | `Long` | — | — |
+| `name` | `String` | — | — |
+| `isPublic` | `Boolean` | — | — |
+| `parameters` | `ThemeParameters` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation CreateThemeInCollection($collectionId: Long, $name: String, $isPublic: Boolean, $parameters: ThemeParameters) {
+  createThemeInCollection(collectionId: $collectionId, name: $name, isPublic: $isPublic, parameters: $parameters) {
+    id
+    name
+    isPublic
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
+    styles {
+      id
+      type
+      exampleText
+      styleDescription {
+        raw
+      }
+    }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+```json
+{
+  "collectionId": 42,
+  "name": "example",
+  "isPublic": true,
+  "parameters": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeCollectionMutation.kt:78`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionMutation.kt#L78)_
+
+#### `deleteJob(externalId: String): Boolean`
+
+Logically delete a current user's job and cancel it when it is not terminal
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `externalId` | `String` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation DeleteJob($externalId: String) {
+  deleteJob(externalId: $externalId) {
+    __typename
+  }
+}
+```
+
+```json
+{
+  "externalId": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`JobMutation.kt:130`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L130)_
+
+#### `deleteStyle(id: Long): Boolean`
+
+Delete a style from an editable theme
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation DeleteStyle($id: Long) {
+  deleteStyle(id: $id) {
+    __typename
+  }
+}
+```
+
+```json
+{
+  "id": 42
+}
+```
+
+</details>
+
+_Объявлено: [`StyleMutation.kt:75`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/styles/StyleMutation.kt#L75)_
+
+#### `deleteTheme(id: Long): Boolean`
+
+Logically delete an owned theme
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation DeleteTheme($id: Long) {
+  deleteTheme(id: $id) {
+    __typename
+  }
+}
+```
+
+```json
+{
+  "id": 42
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeMutation.kt:85`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeMutation.kt#L85)_
+
+#### `leaveThemeCollection(collectionId: Long, themeId: Long): Boolean`
+
+Detach the current owner's theme from a collection without deleting the theme
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `collectionId` | `Long` | — | — |
+| `themeId` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation LeaveThemeCollection($collectionId: Long, $themeId: Long) {
+  leaveThemeCollection(collectionId: $collectionId, themeId: $themeId) {
+    __typename
+  }
+}
+```
+
+```json
+{
+  "collectionId": 42,
+  "themeId": 42
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeCollectionMutation.kt:66`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionMutation.kt#L66)_
+
+#### `removeThemeFromCollection(collectionId: Long, themeId: Long): Boolean`
+
+Detach a theme as the collection owner or the theme's direct owner
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `collectionId` | `Long` | — | — |
+| `themeId` | `Long` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation RemoveThemeFromCollection($collectionId: Long, $themeId: Long) {
+  removeThemeFromCollection(collectionId: $collectionId, themeId: $themeId) {
+    __typename
+  }
+}
+```
+
+```json
+{
+  "collectionId": 42,
+  "themeId": 42
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeCollectionMutation.kt:54`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/collections/ThemeCollectionMutation.kt#L54)_
+
+#### `updateStyle(id: Long, type: StyleType, exampleText: String, dataJson: String): Style`
+
+Replace a style in an editable theme
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+| `type` | `StyleType` | — | — |
+| `exampleText` | `String` | — | — |
+| `dataJson` | `String` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation UpdateStyle($id: Long, $type: StyleType, $exampleText: String, $dataJson: String) {
+  updateStyle(id: $id, type: $type, exampleText: $exampleText, dataJson: $dataJson) {
+    id
+    type
+    exampleText
+    styleDescription {
+      raw
+    }
+  }
+}
+```
+
+```json
+{
+  "id": 42,
+  "type": "example",
+  "exampleText": "example",
+  "dataJson": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`StyleMutation.kt:54`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/styles/StyleMutation.kt#L54)_
+
+#### `updateTheme(id: Long, expectedUpdatedAt: OffsetDateTime, name: String, isPublic: Boolean, parameters: ThemeParameters): Theme`
+
+Update an owned theme when its version matches
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `id` | `Long` | — | — |
+| `expectedUpdatedAt` | `OffsetDateTime` | — | — |
+| `name` | `String` | — | — |
+| `isPublic` | `Boolean` | — | — |
+| `parameters` | `ThemeParameters` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+mutation UpdateTheme($id: Long, $expectedUpdatedAt: OffsetDateTime, $name: String, $isPublic: Boolean, $parameters: ThemeParameters) {
+  updateTheme(id: $id, expectedUpdatedAt: $expectedUpdatedAt, name: $name, isPublic: $isPublic, parameters: $parameters) {
+    id
+    name
+    isPublic
+    parameters {
+      page {
+        border {
+          left
+          leftMeasure
+          right
+          rightMeasure
+          top
+          topMeasure
+          bottom
+          bottomMeasure
+        }
+        pageSize {
+          width
+          widthMeasure
+          height
+          heightMeasure
+        }
+        pageOrientation
+      }
+    }
+    styles {
+      id
+      type
+      exampleText
+      styleDescription {
+        raw
+      }
+    }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+```json
+{
+  "id": 42,
+  "expectedUpdatedAt": "example",
+  "name": "example",
+  "isPublic": true,
+  "parameters": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`ThemeMutation.kt:58`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/themes/ThemeMutation.kt#L58)_
+
+### Подписки
+
+_Отдают поток событий._
+
+| Поле | Аргументы | Возвращает | Описание |
+|---|---|---|---|
+| `jobStatus` | jobId: String | `Publisher<JobStatusChange>` | Subscribe to a current user's job status changes |
+| `themeChanges` | — | `Publisher<ThemeChange>` | Subscribe to changes of visible themes |
+
+#### `jobStatus(jobId: String): Publisher<JobStatusChange>`
+
+Subscribe to a current user's job status changes
+
+| Аргумент | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `jobId` | `String` | — | — |
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+subscription JobStatus($jobId: String) {
+  jobStatus(jobId: $jobId) {
+    jobId
+    status
+    updatedAt
+  }
+}
+```
+
+```json
+{
+  "jobId": "example"
+}
+```
+
+</details>
+
+_Объявлено: [`SubscriptionApi.kt:22`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/subscriptions/SubscriptionApi.kt#L22)_
+
+#### `themeChanges(): Publisher<ThemeChange>`
+
+Subscribe to changes of visible themes
+
+<details>
+<summary>Пример запроса</summary>
+
+```graphql
+subscription ThemeChanges {
+  themeChanges {
+    themeId
+    action
+    updatedAt
+  }
+}
+```
+
+</details>
+
+_Объявлено: [`SubscriptionApi.kt:29`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/subscriptions/SubscriptionApi.kt#L29)_
 
 ### Типы
 
@@ -4585,10 +6263,13 @@ _Только те, на которые ссылаются запросы и м�
 | Тип | Вид | Содержимое | Описание |
 |---|---|---|---|
 | `AccessPermissions` | type | 3 поля | — |
+| `CreateJobInput` | type | 8 полей | — |
+| `CreateJobResult` | type | 2 поля | — |
 | `JobParameters` | type | 1 поле | — |
 | `JobRequest` | type | 14 полей | — |
 | `JobResult` | type | 4 поля | — |
-| `JobStatus` | enum | 10 значений | — |
+| `JobStatus` | enum | 12 значений | — |
+| `JobStatusChange` | type | 3 поля | — |
 | `JobType` | enum | 3 значения | — |
 | `Measurement` | enum | 5 значений | — |
 | `Media` | type | 3 поля | — |
@@ -4597,9 +6278,11 @@ _Только те, на которые ссылаются запросы и м�
 | `PageParameters` | type | 3 поля | — |
 | `PageSize` | type | 4 поля | — |
 | `Style` | type | 4 поля | — |
-| `StyleDescription` | type | 1 поле | — |
+| `StyleDescription` | type | 1 поле | Opaque JSON object retained until each style type receives its typed schema. |
 | `StyleType` | enum | 3 значения | — |
 | `Theme` | type | 7 полей | — |
+| `ThemeChange` | type | 3 поля | — |
+| `ThemeChangeAction` | enum | 3 значения | — |
 | `ThemeCollection` | type | 7 полей | — |
 | `ThemeCollectionParameters` | type | 1 поле | — |
 | `ThemeParameters` | type | 1 поле | — |
@@ -4615,6 +6298,26 @@ _Только те, на которые ссылаются запросы и м�
 | `read` | `Boolean` | `false` | — |
 | `edit` | `Boolean` | `false` | — |
 | `delete` | `Boolean` | `false` | — |
+
+#### `CreateJobInput` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `primaryMediaHash` | `String` | — | — |
+| `attachmentMediaHashes` | `List<String>` | `emptyList()` | — |
+| `inputType` | `String` | — | — |
+| `outputType` | `String` | — | — |
+| `type` | `JobType` | — | — |
+| `themeId` | `Long` | — | — |
+| `parameters` | `JobParameters` | — | — |
+| `idempotencyKey` | `String` | — | — |
+
+#### `CreateJobResult` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `job` | `JobRequest` | — | — |
+| `missingMediaHashes` | `List<String>` | — | — |
 
 #### `JobParameters` — type
 
@@ -4652,7 +6355,15 @@ _Только те, на которые ссылаются запросы и м�
 
 #### `JobStatus` — enum
 
-Значения: `QUEUED`, `PROCESSING`, `PARSING`, `RENDERING`, `BUILDING`, `VALIDATION`, `COMPLETED`, `COMPLETED_WITH_WARNINGS`, `FAILED`, `VALIDATION_FAILED`
+Значения: `WAITING_FOR_MEDIA`, `QUEUED`, `PROCESSING`, `PARSING`, `RENDERING`, `BUILDING`, `VALIDATION`, `COMPLETED`, `COMPLETED_WITH_WARNINGS`, `FAILED`, `VALIDATION_FAILED`, `CANCELLED`
+
+#### `JobStatusChange` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `jobId` | `String` | — | — |
+| `status` | `JobStatus` | — | — |
+| `updatedAt` | `OffsetDateTime` | — | — |
 
 #### `JobType` — enum
 
@@ -4715,9 +6426,11 @@ _Только те, на которые ссылаются запросы и м�
 
 #### `StyleDescription` — type
 
+Opaque JSON object retained until each style type receives its typed schema.
+
 | Поле | Тип | По умолчанию | Описание |
 |---|---|---|---|
-| `todo` | `Long` | — | — |
+| `raw` | `String` | — | — |
 
 #### `StyleType` — enum
 
@@ -4734,6 +6447,18 @@ _Только те, на которые ссылаются запросы и м�
 | `styles` | `List<Style>` | — | — |
 | `createdAt` | `String` | — | — |
 | `updatedAt` | `String` | — | — |
+
+#### `ThemeChange` — type
+
+| Поле | Тип | По умолчанию | Описание |
+|---|---|---|---|
+| `themeId` | `Long` | — | — |
+| `action` | `ThemeChangeAction` | — | — |
+| `updatedAt` | `OffsetDateTime` | — | — |
+
+#### `ThemeChangeAction` — enum
+
+Значения: `CREATED`, `UPDATED`, `DELETED`
 
 #### `ThemeCollection` — type
 

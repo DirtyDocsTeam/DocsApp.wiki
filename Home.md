@@ -69,7 +69,7 @@ make api-docs-check    # проверить, что страницы контр�
 | [API: контракты](api) | `api/index.md` | — |
 | [REST API](api--rest) | `api/rest.md` | — |
 | [Дизайн и проектирование](design) | `design/README.md` | 2026-11-11 |
-| [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-11 |
+| [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-18 |
 | [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-11 |
 | [Глоссарий](glossary) | `glossary.md` | 2026-11-11 |
 | [QA и тестирование](qa) | `qa/README.md` | 2026-11-11 |
@@ -78,6 +78,10 @@ make api-docs-check    # проверить, что страницы контр�
 | [Подход «Книга в Markdown» — разбор и переносимость (issue #11)](research--book-to-markdown-approach) | `research/book-to-markdown-approach.md` | 2026-11-04 |
 | [Извлечение стилей из DOCX — исследование (issue #8)](research--docx-style-extraction) | `research/docx-style-extraction.md` | 2026-11-04 |
 | [PoC: экстрактор стилей из DOCX](research--poc) | `research/poc/README.md` | 2026-11-04 |
+| [API, jobs, media, and theme lifecycle](superpowers--specs--2026-11-18-api-jobs-media-themes-design) | `superpowers/specs/2026-11-18-api-jobs-media-themes-design.md` | 2026-11-18 |
+| [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design) | `superpowers/specs/2026-11-18-oidc-and-api-token-authentication-design.md` | 2026-11-18 |
+| [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design) | `superpowers/specs/2026-11-18-theme-collection-membership-design.md` | 2026-11-18 |
+| [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design) | `superpowers/specs/2026-11-18-theme-style-crud-design.md` | 2026-11-18 |
 
 ## Артефакты
 

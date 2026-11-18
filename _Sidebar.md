@@ -22,4 +22,11 @@
 - [Подход «Книга в Markdown» — разбор и переносимость](research--book-to-markdown-approach)
 - [Извлечение стилей из DOCX — исследование](research--docx-style-extraction)
 - [PoC: экстрактор стилей из DOCX](research--poc)
+
+**Superpowers**
+
+- [API, jobs, media, and theme lifecycle](superpowers--specs--2026-11-18-api-jobs-media-themes-design)
+- [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design)
+- [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design)
+- [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design)
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

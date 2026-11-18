@@ -158,15 +158,15 @@ _Требует уточнения_: пока арендатор и пользо
 
 _Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
 
-- [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) — исходник draw.io (34.0 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
+- [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) — исходник draw.io (35.7 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
 
 - [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
 
-- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (7.3 КБ)
+- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) — файл (9.9 КБ)
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
 
-- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (34.0 КБ)
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (43.1 КБ)
 
 - [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
 
