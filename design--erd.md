@@ -24,7 +24,7 @@
 | `job_media` | `request_id` | `job_request` | `id` | да |
 | `job_media` | `media_id` | `media` | `id` | да |
 | `job_request` | `parent_request_id` | `job_request` | `id` | нет |
-| `job_request` | `processing_media_id` | `media` | `id` | да |
+| `job_request` | `processing_media_id` | `media` | `id` | нет |
 | `job_request` | `user_id` | `users` | `id` | да |
 | `job_request` | `theme_id` | `themes` | `id` | да |
 | `job_result` | `request_id` | `job_request` | `id` | да |
@@ -32,6 +32,7 @@
 | `styles` | `theme_id` | `themes` | `id` | да |
 | `theme_collection_themes` | `theme_collection_id` | `theme_collections` | `id` | да |
 | `theme_collection_themes` | `theme_id` | `themes` | `id` | да |
+| `themes` | `owner_user_id` | `users` | `id` | нет |
 | `user_theme_collections` | `user_id` | `users` | `id` | да |
 | `user_theme_collections` | `theme_collection_id` | `theme_collections` | `id` | да |
 
@@ -48,5 +49,7 @@ _Сгенерировано автоматически: артефакты ря�
 - [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
+
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
 
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

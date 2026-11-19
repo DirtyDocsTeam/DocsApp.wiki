@@ -107,4 +107,6 @@ _Сгенерировано автоматически: артефакты ря�
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
 
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
+
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

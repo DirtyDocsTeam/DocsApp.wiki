@@ -166,7 +166,9 @@ _Сгенерировано автоматически: артефакты ря�
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
 
-- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (43.1 КБ)
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
+
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (55.5 КБ)
 
 - [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
 

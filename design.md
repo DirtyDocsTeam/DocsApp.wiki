@@ -21,4 +21,14 @@
 2. Прочитать [`design.md`](design--design) — там расшифровка контейнеров и связей, затем таблица «Соответствие  артефактов C4»: что в baseline, ERD или `db.sql` ещё говорит иначе.
 3. Смотреть модель данных по [`schema.svg`](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg); `erd.md` оставлен как текстовая альтернатива, а `db.sql` — как черновик DDL.
 
+---
+
+<a id="files"></a>
+
+### Файлы в этой папке
+
+_Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
+
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
+
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

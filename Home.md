@@ -70,7 +70,7 @@ make api-docs-check    # проверить, что страницы контр�
 | [REST API](api--rest) | `api/rest.md` | — |
 | [Дизайн и проектирование](design) | `design/README.md` | 2026-11-11 |
 | [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-18 |
-| [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-11 |
+| [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-18 |
 | [Глоссарий](glossary) | `glossary.md` | 2026-11-11 |
 | [QA и тестирование](qa) | `qa/README.md` | 2026-11-11 |
 | [UserStory](qa--userstory) | `qa/UserStory.md` | 2026-11-11 |
@@ -85,7 +85,7 @@ make api-docs-check    # проверить, что страницы контр�
 
 ## Артефакты
 
-Всего файлов вне Markdown: **6** (картинки: 2, drawio: 1, прочее: 3). Полный инвентарь со встроенными картинками и ссылками — страница **[Artifacts](Artifacts)**.
+Всего файлов вне Markdown: **7** (картинки: 2, drawio: 1, прочее: 4). Полный инвентарь со встроенными картинками и ссылками — страница **[Artifacts](Artifacts)**.
 
 ## Быстрые ссылки
 

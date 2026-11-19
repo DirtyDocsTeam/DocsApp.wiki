@@ -1,6 +1,6 @@
 # Артефакты
 
-Инвентарь файлов из `documentation/` (всё, что не `.md`): только ссылки на файлы в репозитории, без встраивания. Всего **6** файлов, 340.1 КБ.
+Инвентарь файлов из `documentation/` (всё, что не `.md`): только ссылки на файлы в репозитории, без встраивания. Всего **7** файлов, 353.0 КБ.
 
 Как добавить свой артефакт — в разделе [«Как добавить артефакт»](Home#как-добавить-артефакт-картинка-диаграмма-файл) на главной.
 
@@ -14,7 +14,9 @@
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
 
-- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (43.1 КБ)
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
+
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/schema.svg) — изображение (55.5 КБ)
 
 ## `documentation/research/poc/`
 
