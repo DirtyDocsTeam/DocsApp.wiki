@@ -9,6 +9,7 @@ DOCX / PDF / ODT с соблюдением стилей — библиотека
 | `README.md`   | этот файл: описание проекта и правила работы с каталогом                                                               |
 | `design/`     | архитектура: [лендинг раздела](design), [C4-контекст, отклонения, ERD и черновик схемы БД](design--design) |
 | `api/`        | контракты API, **собранные из кода** (`index.md`, `rest.md`, `graphql.md`, `grpc.md`)                                  |
+| `md-spec/`    | [лендинг раздела](md-spec): собственный диалект Markdown — рамка и эталоны GFM/GLFM                          |
 | `glossary.md` | [глоссарий](glossary): канонические термины предметной области                                                      |
 | `research/`   | [лендинг раздела](research) и исследования                                                                   |
 | `qa/`         | [лендинг раздела](qa): что складывать в QA — тест-кейсы, чек-листы, отчёты ревью; пока пусто                 |
@@ -72,6 +73,9 @@ make api-docs-check    # проверить, что страницы контр�
 | [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-21 |
 | [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-18 |
 | [Глоссарий](glossary) | `glossary.md` | 2026-11-11 |
+| [Спецификация Markdown DocsApp](md-spec) | `md-spec/README.md` | 2026-11-21 |
+| [Пример GFM (GitHub Flavored Markdown)](md-spec--gfm-example) | `md-spec/gfm-example.md` | 2026-11-21 |
+| [Пример GLFM (GitLab Flavored Markdown)](md-spec--glfm-example) | `md-spec/glfm-example.md` | 2026-11-21 |
 | [QA и тестирование](qa) | `qa/README.md` | 2026-11-11 |
 | [UserStory](qa--userstory) | `qa/UserStory.md` | 2026-11-21 |
 | [Исследования](research) | `research/README.md` | 2026-11-04 |

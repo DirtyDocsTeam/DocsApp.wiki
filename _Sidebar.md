@@ -13,6 +13,11 @@
 - [Архитектура: C4-контекст, ERD и схема БД](design--design)
 - [ERD: модель данных](design--erd)
 
+**[Спецификация Markdown DocsApp](md-spec)**
+
+- [Пример GFM (GitHub Flavored Markdown)](md-spec--gfm-example)
+- [Пример GLFM (GitLab Flavored Markdown)](md-spec--glfm-example)
+
 **[QA и тестирование](qa)**
 
 - [UserStory](qa--userstory)
