@@ -44,6 +44,6 @@ python3 docx_style_extract.py file.docx --no-effective   # без расчёта
 
 _Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
 
-- [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
+- [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/research/poc/docx_style_extract.py) — файл (41.3 КБ)
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

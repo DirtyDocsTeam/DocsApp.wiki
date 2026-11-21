@@ -45,12 +45,12 @@ S3-шлюз.
 | Тема | Источник правды | Производные |
 |---|---|---|
 | Продукт: возможности, ограничения, безопасность, хранение | [`.agents/PROJECT.md`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/.agents/PROJECT.md) | [`design/design.md`](design--design), глоссарий |
-| Архитектура | C4-контекст [`design/context.drawio`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio): направление связи задаёт наконечник стрелки, а не подпись | расшифровка в [`design/design.md`](design--design); таблица связей там ведётся руками и может отставать — диаграмма важнее |
-| Схема БД | Liquibase-чанжлог [`backend/api/src/main/resources/db/changelog`](https://github.com/DirtyDocsTeam/DocsApp/tree/main/backend/api/src/main/resources/db/changelog) | `design/db.sql` (`make db-schema`), ERD [`design/schema.svg`](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg) и [`design/erd.md`](design--erd) (`make db-erd`) |
-| Контракты API | код, аннотации и правила [`api-docs.toml`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/api-docs.toml) | страницы `documentation/api/` (`make api-docs`) |
+| Архитектура | C4-контекст [`design/context.drawio`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/context.drawio): направление связи задаёт наконечник стрелки, а не подпись | расшифровка в [`design/design.md`](design--design); таблица связей там ведётся руками и может отставать — диаграмма важнее |
+| Схема БД | Liquibase-чанжлог [`backend/api/src/main/resources/db/changelog`](https://github.com/DirtyDocsTeam/DocsApp/tree/main/backend/api/src/main/resources/db/changelog) | `design/db.sql` (`make db-schema`), ERD [`design/schema.svg`](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/docs/design/schema.svg) и [`design/erd.md`](design--erd) (`make db-erd`) |
+| Контракты API | код, аннотации и правила [`api-docs.toml`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/api-docs.toml) | страницы `docs/api/` (`make api-docs`) |
 | Термины | [`glossary.md`](glossary) | тексты всех разделов |
 
-Руками не правятся `documentation/api/**`, `design/db.sql`, `design/schema.svg` и `design/erd.md`: их
+Руками не правятся `docs/api/**`, `design/db.sql`, `design/schema.svg` и `design/erd.md`: их
 перезапишут сборки.
 
 ## Состояние проекта
@@ -58,7 +58,7 @@ S3-шлюз.
 - Система на ранней стадии: проверяйте предположения по коду, а не по документам.
 - Схема БД — черновик: в исходном DDL неполные ограничения (статусы без `CHECK`, токены с уже истёкшим
   сроком), поэтому правда — чанжлог, а не `db.sql`.
-- `documentation/api/` — снимок того, что объявляет код сегодня, а не подписанный контракт.
+- `docs/api/` — снимок того, что объявляет код сегодня, а не подписанный контракт.
 - [`md-spec/`](md-spec) — пока рамка и примеры-эталоны: сам диалект не описан.
 - Открытые решения и открытые вопросы собраны в
   [`PROJECT.md`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/.agents/PROJECT.md) и
@@ -73,23 +73,25 @@ S3-шлюз.
 | [API: контракты](api) | `api/index.md` | — |
 | [REST API](api--rest) | `api/rest.md` | — |
 | [Как вести документацию](contributing) | `contributing.md` | 2026-11-22 |
-| [Дизайн и проектирование](design) | `design/README.md` | 2026-11-11 |
-| [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-21 |
-| [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-18 |
-| [Глоссарий](glossary) | `glossary.md` | 2026-11-11 |
-| [Спецификация Markdown DocsApp](md-spec) | `md-spec/README.md` | 2026-11-21 |
-| [Пример GFM (GitHub Flavored Markdown)](md-spec--gfm-example) | `md-spec/gfm-example.md` | 2026-11-21 |
-| [Пример GLFM (GitLab Flavored Markdown)](md-spec--glfm-example) | `md-spec/glfm-example.md` | 2026-11-21 |
-| [QA и тестирование](qa) | `qa/README.md` | 2026-11-11 |
-| [UserStory](qa--userstory) | `qa/UserStory.md` | 2026-11-21 |
-| [Исследования](research) | `research/README.md` | 2026-11-04 |
-| [Подход «Книга в Markdown» — разбор и переносимость (issue #11)](research--book-to-markdown-approach) | `research/book-to-markdown-approach.md` | 2026-11-04 |
-| [Извлечение стилей из DOCX — исследование (issue #8)](research--docx-style-extraction) | `research/docx-style-extraction.md` | 2026-11-04 |
-| [PoC: экстрактор стилей из DOCX](research--poc) | `research/poc/README.md` | 2026-11-04 |
-| [API, jobs, media, and theme lifecycle](superpowers--specs--2026-11-18-api-jobs-media-themes-design) | `superpowers/specs/2026-11-18-api-jobs-media-themes-design.md` | 2026-11-18 |
-| [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design) | `superpowers/specs/2026-11-18-oidc-and-api-token-authentication-design.md` | 2026-11-18 |
-| [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design) | `superpowers/specs/2026-11-18-theme-collection-membership-design.md` | 2026-11-18 |
-| [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design) | `superpowers/specs/2026-11-18-theme-style-crud-design.md` | 2026-11-18 |
+| [Дизайн и проектирование](design) | `design/README.md` | 2026-11-22 |
+| [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-22 |
+| [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-22 |
+| [Глоссарий](glossary) | `glossary.md` | 2026-11-22 |
+| [Спецификация Markdown DocsApp](md-spec) | `md-spec/README.md` | 2026-11-22 |
+| [Пример GFM (GitHub Flavored Markdown)](md-spec--gfm-example) | `md-spec/gfm-example.md` | 2026-11-22 |
+| [Пример GLFM (GitLab Flavored Markdown)](md-spec--glfm-example) | `md-spec/glfm-example.md` | 2026-11-22 |
+| [QA и тестирование](qa) | `qa/README.md` | 2026-11-22 |
+| [UserStory](qa--userstory) | `qa/UserStory.md` | 2026-11-22 |
+| [Исследования](research) | `research/README.md` | 2026-11-22 |
+| [Подход «Книга в Markdown» — разбор и переносимость (issue #11)](research--book-to-markdown-approach) | `research/book-to-markdown-approach.md` | 2026-11-22 |
+| [Извлечение стилей из DOCX — исследование (issue #8)](research--docx-style-extraction) | `research/docx-style-extraction.md` | 2026-11-22 |
+| [PoC: экстрактор стилей из DOCX](research--poc) | `research/poc/README.md` | 2026-11-22 |
+| [SQL ERD renderer and automatic layout — implementation plan](superpowers--plans--2026-11-11-sql-erd-renderer-plan) | `superpowers/plans/2026-11-11-sql-erd-renderer-plan.md` | 2026-11-22 |
+| [SQL ERD renderer and automatic layout — design](superpowers--specs--2026-11-11-sql-erd-renderer-design) | `superpowers/specs/2026-11-11-sql-erd-renderer-design.md` | 2026-11-22 |
+| [API, jobs, media, and theme lifecycle](superpowers--specs--2026-11-18-api-jobs-media-themes-design) | `superpowers/specs/2026-11-18-api-jobs-media-themes-design.md` | 2026-11-22 |
+| [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design) | `superpowers/specs/2026-11-18-oidc-and-api-token-authentication-design.md` | 2026-11-22 |
+| [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design) | `superpowers/specs/2026-11-18-theme-collection-membership-design.md` | 2026-11-22 |
+| [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design) | `superpowers/specs/2026-11-18-theme-style-crud-design.md` | 2026-11-22 |
 
 ## Артефакты
 
@@ -98,7 +100,7 @@ S3-шлюз.
 ## Быстрые ссылки
 
 - [Репозиторий](https://github.com/DirtyDocsTeam/DocsApp) · [Issues](https://github.com/DirtyDocsTeam/DocsApp/issues)
-- [Все артефакты](Artifacts) · [documentation/ в репозитории](https://github.com/DirtyDocsTeam/DocsApp/tree/main/documentation)
+- [Все артефакты](Artifacts) · [docs/ в репозитории](https://github.com/DirtyDocsTeam/DocsApp/tree/main/docs)
 
 ## Как вести документацию
 
@@ -106,5 +108,5 @@ S3-шлюз.
 
 ---
 
-_Главная сгенерирована автоматически из `documentation/`. Описание проекта берётся из `documentation/README.md`._
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+_Главная сгенерирована автоматически из `docs/`. Описание проекта берётся из `docs/README.md`._
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

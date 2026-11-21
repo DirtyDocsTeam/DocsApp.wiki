@@ -88,4 +88,4 @@ Internal gRPC uses mTLS service identity, a ten-second deadline, and additive pr
 5. Theme ownership, mutations, subscriptions, and public/personal page-result contract.
 6. Cache cleanup scheduler, observability, and integration tests.
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

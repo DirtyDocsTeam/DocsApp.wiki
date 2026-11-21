@@ -1,7 +1,7 @@
 # Архитектура: C4-контекст, ERD и схема БД
 
 Страница раздела [«Дизайн и проектирование»](design). Описывает архитектуру DocsApp.
-**Источник правды по архитектуре — C4-диаграмма контекста ([`context.drawio`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio)) в её
+**Источник правды по архитектуре — C4-диаграмма контекста ([`context.drawio`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/context.drawio)) в её
 текущем виде.** Остальные артефакты раздела — ERD и `db.sql` — сверяются с ней; всё, что расходитсяс C4, перечислено в разделе [«Соответствие артефактов C4»](#соответствие-артефактов-c4) и считается
 отклонением, которое нужно устранить или явно согласовать.
 
@@ -16,9 +16,9 @@
 
 ## Контекст системы (C4) — источник правды
 
-[Схема контекста C4 в формате draw.io](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
+[Схема контекста C4 в формате draw.io](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/context.drawio) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocs%2Fdesign%2Fcontext.drawio)
 
-![Диаграмма контекста](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/context.jpg)
+![Диаграмма контекста](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/docs/design/context.jpg)
 
 **Участники:** «Пользователь» (автор документа) и внешние системы — **External IDP** (GitHub/Google) и **External LLM** (DeepSeek, используется только опциональным воркером генерации темы).
 
@@ -81,12 +81,12 @@ C4-диаграмма — источник правды; ниже — где о�
 
 ## Модель данных
 
-Диаграмма — на отдельной странице: **[ERD: модель данных](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg)** (локально сгенерированная
+Диаграмма — на отдельной странице: **[ERD: модель данных](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/docs/design/schema.svg)** (локально сгенерированная
 SVG с автоматической раскладкой). Текстовый вариант — [erd.md](design--erd) (Mermaid для GitHub и вики).
 Сейчас это 12 таблиц и 15 внешних ключей.
 
 Схема живёт в Liquibase-чанжлоге `backend/api/src/main/resources/db/changelog/`: из него собираются
-и [`db.sql`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql) (`make db-schema`), и [`schema.svg`](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg) с [`erd.md`](design--erd)
+и [`db.sql`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/db.sql) (`make db-schema`), и [`schema.svg`](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/docs/design/schema.svg) с [`erd.md`](design--erd)
 (`make db-erd`). Все артефакты производные: правки вносим в чанжлог, `make db-check` в CI ловит расхождение.
 
 ## Открытые вопросы
@@ -95,7 +95,7 @@ SVG с автоматической раскладкой). Текстовый в
 
 1. **Хранилище и выдача ссылок.** C4 отдаёт доступ через S3 Gateway Plane; в схеме остаются строковые пути `storage_path`/`public_path`. Определить ключи объектов, TTL подписанных ссылок и область их действия (job + tenant).
 2. **Внешняя LLM.** Вызовы `WorkerG-N` → DeepSeek требуют согласия, минимизации данных, редакции и утверждённого правового основания; по умолчанию документы туда не отправляются.
-3. **Публикация REST-контракта.** Поверхности разделены (REST — внешним клиентам, GraphQL — SPA), но публикуемого OpenAPI-контракта пока нет: `documentation/api/` — снимок того, что объявляет код.
+3. **Публикация REST-контракта.** Поверхности разделены (REST — внешним клиентам, GraphQL — SPA), но публикуемого OpenAPI-контракта пока нет: `docs/api/` — снимок того, что объявляет код.
 
 ---
 
@@ -105,8 +105,8 @@ SVG с автоматической раскладкой). Текстовый в
 
 _Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
 
-- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
+- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/layout.example.yaml) — файл (372 Б)
 
-- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/layout.yaml) — файл (418 Б)
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

@@ -515,4 +515,4 @@ MIT License.
 
 **Конец примера GLFM Official Specification.**
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

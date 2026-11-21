@@ -36,4 +36,4 @@ breaking change once the actual schemas are known.
 Add projection/authorization-focused unit tests, run the full unit suite, and
 regenerate API documentation from the GraphQL annotations.
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

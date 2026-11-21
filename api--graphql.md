@@ -6520,4 +6520,4 @@ Opaque JSON object retained until each style type receives its typed schema.
 
 Значения: `ADMIN`, `USER`
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

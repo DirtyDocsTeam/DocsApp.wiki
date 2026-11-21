@@ -16,7 +16,7 @@
 
 ## PoC
 
-[`poc/docx_style_extract.py`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — рабочий экстрактор стилей к #8 на одной
+[`poc/docx_style_extract.py`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/research/poc/docx_style_extract.py) — рабочий экстрактор стилей к #8 на одной
 стандартной библиотеке. Что делает, как запускать и где границы — на странице
 [«PoC: экстрактор стилей из DOCX»](research--poc).
 
@@ -28,4 +28,4 @@
 - Большие вложения и скрипты складывать рядом (`research/poc/…`), они попадут в инвентарь артефактов.
 - Не переносить в документацию чужие тексты целиком: цитаты — короткие, со ссылкой на источник.
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

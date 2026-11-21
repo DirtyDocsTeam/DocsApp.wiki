@@ -30,8 +30,10 @@
 
 **Superpowers**
 
+- [SQL ERD renderer and automatic layout — implementation plan](superpowers--plans--2026-11-11-sql-erd-renderer-plan)
+- [SQL ERD renderer and automatic layout — design](superpowers--specs--2026-11-11-sql-erd-renderer-design)
 - [API, jobs, media, and theme lifecycle](superpowers--specs--2026-11-18-api-jobs-media-themes-design)
 - [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design)
 - [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design)
 - [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design)
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

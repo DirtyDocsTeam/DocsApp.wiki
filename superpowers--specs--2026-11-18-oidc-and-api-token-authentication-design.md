@@ -17,4 +17,4 @@ Authenticate browser users with the existing Quarkus OIDC code flow and API clie
 
 - API-token creation, rotation, and revocation endpoints are not part of this change.
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

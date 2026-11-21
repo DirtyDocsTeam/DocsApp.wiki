@@ -1,10 +1,10 @@
 # ERD: модель данных
 
 Схема БД диаграммой. Источник правды — Liquibase-чанжлог
-`backend/api/src/main/resources/db/changelog/`: из него собираются и [`db.sql`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/db.sql), и диаграмма ниже
+`backend/api/src/main/resources/db/changelog/`: из него собираются и [`db.sql`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/db.sql), и диаграмма ниже
 (`make db-schema`, `make db-erd`). Руками файл не правим — меняем чанжлог.
 
-![ERD: модель данных](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/documentation/design/schema.svg)
+![ERD: модель данных](https://raw.githubusercontent.com/DirtyDocsTeam/DocsApp/main/docs/design/schema.svg)
 
 Текстовый Mermaid-вариант доступен через `python3 .github/scripts/db_schema.py --mermaid`;
 в опубликованной документации используется локально сгенерированный SVG.
@@ -44,12 +44,12 @@
 
 _Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
 
-- [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.drawio) — исходник draw.io (35.7 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocumentation%2Fdesign%2Fcontext.drawio)
+- [context.drawio](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/context.drawio) — исходник draw.io (35.7 КБ) · [открыть в diagrams.net](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2FDirtyDocsTeam%2FDocsApp%2Fmain%2Fdocs%2Fdesign%2Fcontext.drawio)
 
-- [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/context.jpg) — изображение (209.8 КБ)
+- [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/context.jpg) — изображение (209.8 КБ)
 
-- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.example.yaml) — файл (372 Б)
+- [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/layout.example.yaml) — файл (372 Б)
 
-- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/design/layout.yaml) — файл (418 Б)
+- [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/layout.yaml) — файл (418 Б)
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

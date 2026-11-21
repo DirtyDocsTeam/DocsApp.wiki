@@ -112,4 +112,4 @@ _Откуда данные: декларативный контракт — `bac
 | `S3-Token` | header | `string` | да | — | — |
 | `resource_id` | path | `string` | да | — | — |
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

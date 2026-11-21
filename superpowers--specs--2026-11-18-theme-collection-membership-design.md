@@ -35,4 +35,4 @@ those themes. A direct theme owner retains final control over their own theme.
 Add SQL/projection-oriented authorization tests, run the full unit suite, and
 regenerate GraphQL documentation.
 
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->

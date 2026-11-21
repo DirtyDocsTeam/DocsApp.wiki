@@ -1,2 +1,2 @@
-Документация синхронизируется из [`documentation/`](https://github.com/DirtyDocsTeam/DocsApp/tree/main/documentation) · сборка по коммиту от 2026-11-22 · править нужно в репозитории, правки в вики перезапишутся.
-<!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
+Документация синхронизируется из [`docs/`](https://github.com/DirtyDocsTeam/DocsApp/tree/main/docs) · сборка по коммиту от 2026-11-22 · править нужно в репозитории, правки в вики перезапишутся.
+<!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->
