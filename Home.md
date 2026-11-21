@@ -69,11 +69,11 @@ make api-docs-check    # проверить, что страницы контр�
 | [API: контракты](api) | `api/index.md` | — |
 | [REST API](api--rest) | `api/rest.md` | — |
 | [Дизайн и проектирование](design) | `design/README.md` | 2026-11-11 |
-| [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-18 |
+| [Архитектура: C4-контекст, ERD и схема БД](design--design) | `design/design.md` | 2026-11-21 |
 | [ERD: модель данных](design--erd) | `design/erd.md` | 2026-11-18 |
 | [Глоссарий](glossary) | `glossary.md` | 2026-11-11 |
 | [QA и тестирование](qa) | `qa/README.md` | 2026-11-11 |
-| [UserStory](qa--userstory) | `qa/UserStory.md` | 2026-11-11 |
+| [UserStory](qa--userstory) | `qa/UserStory.md` | 2026-11-21 |
 | [Исследования](research) | `research/README.md` | 2026-11-04 |
 | [Подход «Книга в Markdown» — разбор и переносимость (issue #11)](research--book-to-markdown-approach) | `research/book-to-markdown-approach.md` | 2026-11-04 |
 | [Извлечение стилей из DOCX — исследование (issue #8)](research--docx-style-extraction) | `research/docx-style-extraction.md` | 2026-11-04 |
