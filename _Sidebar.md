@@ -1,6 +1,6 @@
 **[DocsApp](Home)**
 
-[Артефакты](Artifacts) · [Глоссарий](glossary)
+[Артефакты](Artifacts) · [Как вести документацию](contributing) · [Глоссарий](glossary)
 
 **[API: контракты](api)**
 

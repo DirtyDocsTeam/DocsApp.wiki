@@ -312,14 +312,4 @@ soffice --headless --convert-to fodt --outdir out input.docx
 - python-docx 1.2.0, LibreOffice 25.2.3.2, pandoc 3.1.11.1 — поведение фиксировалось экспериментально (см. §7.2).
 - [ГОСТ-оформление в Word: шаблоны и стили](https://ivankornev.com/ru/articles/home-tech/setup/gost-formatting-word-templates-styles/) — типовой набор ГОСТ-параметров для сверки пресета.
 
----
-
-<a id="files"></a>
-
-### Файлы в этой папке
-
-_Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
-
-- [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
-
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->

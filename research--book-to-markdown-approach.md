@@ -322,14 +322,4 @@ python3 docs/research/poc/docx_style_extract.py template.docx -o /tmp/kisscm-the
 - ECMA-376 / ISO 29500-1: `CT_SectPr` (§17.6.17), `CT_Style` (§17.7.4.17), `CT_Num`/`CT_AbstractNum` (§17.9) — для чтения `sectPr`/`styles.xml`/`numbering.xml`.
 - [docx2pdf](https://pypi.org/project/docx2pdf/) — преобразование через Microsoft Word (ограничение платформы).
 
----
-
-<a id="files"></a>
-
-### Файлы в этой папке
-
-_Сгенерировано автоматически: артефакты рядом со страницей, на которые в тексте нет ссылки._
-
-- [docx_style_extract.py](https://github.com/DirtyDocsTeam/DocsApp/blob/main/documentation/research/poc/docx_style_extract.py) — файл (41.3 КБ)
-
 <!-- wiki-sync:managed · файл генерируется из documentation/, правки в вики перезапишутся -->
