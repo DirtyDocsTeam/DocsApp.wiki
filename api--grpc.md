@@ -107,6 +107,7 @@ _Откуда данные: `.proto` в `backend/api` — 2 файла._
 | Метод | Тип вызова | Запрос | Ответ | Описание |
 |---|---|---|---|---|
 | `AssignJob` | один запрос → один ответ | `AssignJobRequest` | `AssignJobResponse` | — |
+| `AnnounceWorker` | один запрос → один ответ | `AnnounceWorkerRequest` | `AnnounceWorkerResponse` | — |
 | `AnnounceJobStatus` | один запрос → один ответ | `AnnounceJobStatusRequest` | `AnnounceJobStatusResponse` | — |
 
 #### Сообщения
@@ -115,6 +116,8 @@ _Откуда данные: `.proto` в `backend/api` — 2 файла._
 |---|---|---|
 | `AssignJobRequest` | 2 | — |
 | `AssignJobResponse` | 1 | — |
+| `AnnounceWorkerRequest` | 4 | — |
+| `AnnounceWorkerResponse` | 1 | — |
 | `AnnounceJobStatusRequest` | 3 | — |
 | `AnnounceJobStatusResponse` | 1 | — |
 
@@ -126,6 +129,21 @@ _Откуда данные: `.proto` в `backend/api` — 2 файла._
 | 2 | `delivery_key` | `string` | — | — |
 
 ##### `AssignJobResponse`
+
+| # | Поле | Тип | Модификатор | Описание |
+|---|---|---|---|---|
+| 1 | `accepted` | `bool` | — | — |
+
+##### `AnnounceWorkerRequest`
+
+| # | Поле | Тип | Модификатор | Описание |
+|---|---|---|---|---|
+| 1 | `worker_id` | `string` | — | — |
+| 2 | `host` | `string` | — | — |
+| 3 | `port` | `uint32` | — | — |
+| 4 | `supported_job_types` | `string` | repeated | — |
+
+##### `AnnounceWorkerResponse`
 
 | # | Поле | Тип | Модификатор | Описание |
 |---|---|---|---|---|
