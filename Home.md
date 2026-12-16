@@ -92,6 +92,7 @@ S3-шлюз.
 | [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design) | `superpowers/specs/2026-11-18-oidc-and-api-token-authentication-design.md` | 2026-11-22 |
 | [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design) | `superpowers/specs/2026-11-18-theme-collection-membership-design.md` | 2026-11-22 |
 | [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design) | `superpowers/specs/2026-11-18-theme-style-crud-design.md` | 2026-11-22 |
+| [Worker communication protocol](superpowers--specs--2026-12-02-worker-communication) | `superpowers/specs/2026-12-02-worker-communication.md` | 2026-12-02 |
 
 ## Артефакты
 

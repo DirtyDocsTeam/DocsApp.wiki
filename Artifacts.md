@@ -1,6 +1,6 @@
 # Артефакты
 
-Инвентарь файлов из `docs/` (всё, что не `.md`): только ссылки на файлы в репозитории, без встраивания. Всего **7** файлов, 352.9 КБ.
+Инвентарь файлов из `docs/` (всё, что не `.md`): только ссылки на файлы в репозитории, без встраивания. Всего **7** файлов, 354.0 КБ.
 
 Как добавить свой артефакт — на странице [«Как вести документацию»](contributing#как-добавить-артефакт).
 
@@ -10,13 +10,13 @@
 
 - [context.jpg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/context.jpg) — изображение (209.8 КБ)
 
-- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/db.sql) — файл (9.9 КБ)
+- [db.sql](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/db.sql) — файл (10.3 КБ)
 
 - [layout.example.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/layout.example.yaml) — файл (372 Б)
 
 - [layout.yaml](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/layout.yaml) — файл (418 Б)
 
-- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/schema.svg) — изображение (55.5 КБ)
+- [schema.svg](https://github.com/DirtyDocsTeam/DocsApp/blob/main/docs/design/schema.svg) — изображение (56.2 КБ)
 
 ## `docs/research/poc/`
 

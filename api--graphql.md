@@ -8,7 +8,7 @@ _Собрано из кода автоматически: `make api-docs` (в CI
 
 Основное API приложения: приём и оркестрация задач, стили и темы, задания конвертации.
 
-_Откуда данные: код в `backend/api` — 65 файлов._
+_Откуда данные: код в `backend/api` — 72 файла._
 
 ### Запросы
 
@@ -5760,7 +5760,7 @@ mutation CreateJob($input: CreateJobInput) {
 
 </details>
 
-_Объявлено: [`JobMutation.kt:46`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L46)_
+_Объявлено: [`JobMutation.kt:48`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L48)_
 
 #### `createStyle(themeId: Long, type: StyleType, exampleText: String, dataJson: String): Style`
 
@@ -5963,7 +5963,7 @@ mutation DeleteJob($externalId: String) {
 
 </details>
 
-_Объявлено: [`JobMutation.kt:132`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L132)_
+_Объявлено: [`JobMutation.kt:140`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L140)_
 
 #### `deleteStyle(id: Long): Boolean`
 

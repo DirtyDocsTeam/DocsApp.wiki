@@ -36,4 +36,5 @@
 - [OIDC and API-token authentication](superpowers--specs--2026-11-18-oidc-and-api-token-authentication-design)
 - [Theme collection membership commands](superpowers--specs--2026-11-18-theme-collection-membership-design)
 - [Theme style CRUD](superpowers--specs--2026-11-18-theme-style-crud-design)
+- [Worker communication protocol](superpowers--specs--2026-12-02-worker-communication)
 <!-- wiki-sync:managed · файл генерируется из docs/, правки в вики перезапишутся -->
