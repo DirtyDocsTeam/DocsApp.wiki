@@ -8,7 +8,7 @@ _Собрано из кода автоматически: `make api-docs` (в CI
 
 Основное API приложения: приём и оркестрация задач, стили и темы, задания конвертации.
 
-_Откуда данные: код в `backend/api` — 72 файла._
+_Откуда данные: код в `backend/api` — 77 файлов._
 
 ### Запросы
 
@@ -63,12 +63,7 @@ query GetTheme($id: Long) {
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -132,12 +127,7 @@ query GetThemeCollection($id: Long) {
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -204,12 +194,7 @@ query GetThemeCollections($ids: List<Long>) {
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -269,12 +254,7 @@ query GetThemes($ids: List<Long>) {
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -370,12 +350,7 @@ query ListPersonalThemeCollections($limit: Int, $offset: Int) {
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -437,12 +412,7 @@ query ListPersonalThemes($limit: Int, $offset: Int) {
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -508,12 +478,7 @@ query ListThemeCollections($limit: Int, $offset: Int) {
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -575,12 +540,7 @@ query ListThemes($limit: Int, $offset: Int) {
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -692,6 +652,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -701,6 +662,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -729,9 +691,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -743,6 +703,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -752,6 +713,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -780,9 +742,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -820,6 +780,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -830,9 +791,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -846,6 +805,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -855,6 +815,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -883,9 +844,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -897,6 +856,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -906,6 +866,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -934,9 +895,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -974,6 +933,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -984,9 +944,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -1010,6 +968,7 @@ query MyJobs($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -1034,6 +993,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1043,6 +1003,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1071,9 +1032,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1084,9 +1043,7 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -1102,6 +1059,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1111,6 +1069,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1139,9 +1098,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1153,6 +1110,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1162,6 +1120,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1190,9 +1149,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1230,6 +1187,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1240,9 +1198,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -1256,6 +1212,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1265,6 +1222,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1293,9 +1251,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1307,6 +1263,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1316,6 +1273,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1344,9 +1302,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1384,6 +1340,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1394,9 +1351,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -1420,6 +1375,7 @@ query MyJobs($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -1444,6 +1400,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1453,6 +1410,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1481,9 +1439,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1494,9 +1450,7 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -1530,12 +1484,7 @@ query MyJobs($limit: Int, $offset: Int) {
               bottom
               bottomMeasure
             }
-            pageSize {
-              width
-              widthMeasure
-              height
-              heightMeasure
-            }
+            pageSize
             pageOrientation
           }
         }
@@ -1562,6 +1511,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1571,6 +1521,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1599,9 +1550,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1613,6 +1562,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1622,6 +1572,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1650,9 +1601,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1690,6 +1639,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1700,9 +1650,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -1713,9 +1661,7 @@ query MyJobs($limit: Int, $offset: Int) {
         }
         completedAt
       }
-      parameters {
-        todo
-      }
+      parameters
       createdAt
       updatedAt
     }
@@ -1733,6 +1679,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1742,6 +1689,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1770,9 +1718,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1784,6 +1730,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1793,6 +1740,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1821,9 +1769,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1861,6 +1807,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1871,9 +1818,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -1887,6 +1832,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1896,6 +1842,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1924,9 +1871,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -1938,6 +1883,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1947,6 +1893,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -1975,9 +1922,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2015,6 +1960,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2025,9 +1971,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -2051,6 +1995,7 @@ query MyJobs($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -2075,6 +2020,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2084,6 +2030,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2112,9 +2059,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2125,9 +2070,7 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -2143,6 +2086,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2152,6 +2096,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2180,9 +2125,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2194,6 +2137,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2203,6 +2147,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2231,9 +2176,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2271,6 +2214,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2281,9 +2225,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -2297,6 +2239,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2306,6 +2249,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2334,9 +2278,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2348,6 +2290,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2357,6 +2300,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2385,9 +2329,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2425,6 +2367,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2435,9 +2378,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -2461,6 +2402,7 @@ query MyJobs($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -2485,6 +2427,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2494,6 +2437,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2522,9 +2466,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2535,9 +2477,7 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -2571,12 +2511,7 @@ query MyJobs($limit: Int, $offset: Int) {
               bottom
               bottomMeasure
             }
-            pageSize {
-              width
-              widthMeasure
-              height
-              heightMeasure
-            }
+            pageSize
             pageOrientation
           }
         }
@@ -2603,6 +2538,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2612,6 +2548,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2640,9 +2577,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2654,6 +2589,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2663,6 +2599,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2691,9 +2628,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2731,6 +2666,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2741,9 +2677,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -2754,9 +2688,7 @@ query MyJobs($limit: Int, $offset: Int) {
         }
         completedAt
       }
-      parameters {
-        todo
-      }
+      parameters
       createdAt
       updatedAt
     }
@@ -2790,12 +2722,7 @@ query MyJobs($limit: Int, $offset: Int) {
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -2824,6 +2751,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2833,6 +2761,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2861,9 +2790,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2875,6 +2802,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2884,6 +2812,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2912,9 +2841,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -2952,6 +2879,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2962,9 +2890,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -2978,6 +2904,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -2987,6 +2914,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3015,9 +2943,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3029,6 +2955,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3038,6 +2965,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3066,9 +2994,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3106,6 +3032,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3116,9 +3043,7 @@ query MyJobs($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -3142,6 +3067,7 @@ query MyJobs($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -3166,6 +3092,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3175,6 +3102,7 @@ query MyJobs($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3203,9 +3131,7 @@ query MyJobs($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3216,9 +3142,7 @@ query MyJobs($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -3229,9 +3153,7 @@ query MyJobs($limit: Int, $offset: Int) {
       }
       completedAt
     }
-    parameters {
-      todo
-    }
+    parameters
     createdAt
     updatedAt
   }
@@ -3318,12 +3240,7 @@ query SearchPersonalThemeCollections($query: String, $limit: Int, $offset: Int) 
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -3387,12 +3304,7 @@ query SearchPersonalThemes($query: String, $limit: Int, $offset: Int) {
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -3460,12 +3372,7 @@ query SearchThemeCollections($query: String, $limit: Int, $offset: Int) {
             bottom
             bottomMeasure
           }
-          pageSize {
-            width
-            widthMeasure
-            height
-            heightMeasure
-          }
+          pageSize
           pageOrientation
         }
       }
@@ -3529,12 +3436,7 @@ query SearchThemes($query: String, $limit: Int, $offset: Int) {
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -3594,6 +3496,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3603,6 +3506,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3631,9 +3535,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3645,6 +3547,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3654,6 +3557,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3682,9 +3586,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3722,6 +3624,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3732,9 +3635,7 @@ query UserResults($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -3748,6 +3649,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3757,6 +3659,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3785,9 +3688,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3799,6 +3700,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3808,6 +3710,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3836,9 +3739,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3876,6 +3777,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3886,9 +3788,7 @@ query UserResults($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -3912,6 +3812,7 @@ query UserResults($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -3936,6 +3837,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3945,6 +3847,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -3973,9 +3876,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -3986,9 +3887,7 @@ query UserResults($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -4004,6 +3903,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4013,6 +3913,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4041,9 +3942,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4055,6 +3954,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4064,6 +3964,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4092,9 +3993,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4132,6 +4031,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4142,9 +4042,7 @@ query UserResults($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -4158,6 +4056,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4167,6 +4066,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4195,9 +4095,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4209,6 +4107,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4218,6 +4117,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4246,9 +4146,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4286,6 +4184,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4296,9 +4195,7 @@ query UserResults($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -4322,6 +4219,7 @@ query UserResults($limit: Int, $offset: Int) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -4346,6 +4244,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4355,6 +4254,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4383,9 +4283,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4396,9 +4294,7 @@ query UserResults($limit: Int, $offset: Int) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -4432,12 +4328,7 @@ query UserResults($limit: Int, $offset: Int) {
               bottom
               bottomMeasure
             }
-            pageSize {
-              width
-              widthMeasure
-              height
-              heightMeasure
-            }
+            pageSize
             pageOrientation
           }
         }
@@ -4464,6 +4355,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4473,6 +4365,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4501,9 +4394,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4515,6 +4406,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4524,6 +4416,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4552,9 +4445,7 @@ query UserResults($limit: Int, $offset: Int) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4592,6 +4483,7 @@ query UserResults($limit: Int, $offset: Int) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4602,9 +4494,7 @@ query UserResults($limit: Int, $offset: Int) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -4615,9 +4505,7 @@ query UserResults($limit: Int, $offset: Int) {
         }
         completedAt
       }
-      parameters {
-        todo
-      }
+      parameters
       createdAt
       updatedAt
     }
@@ -4720,6 +4608,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4729,6 +4618,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4757,9 +4647,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4771,6 +4659,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4780,6 +4669,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4808,9 +4698,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4848,6 +4736,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4858,9 +4747,7 @@ mutation CreateJob($input: CreateJobInput) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -4874,6 +4761,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4883,6 +4771,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4911,9 +4800,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -4925,6 +4812,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4934,6 +4822,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -4962,9 +4851,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5002,6 +4889,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5012,9 +4900,7 @@ mutation CreateJob($input: CreateJobInput) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -5038,6 +4924,7 @@ mutation CreateJob($input: CreateJobInput) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -5062,6 +4949,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5071,6 +4959,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5099,9 +4988,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5112,9 +4999,7 @@ mutation CreateJob($input: CreateJobInput) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -5130,6 +5015,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5139,6 +5025,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5167,9 +5054,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5181,6 +5066,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5190,6 +5076,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5218,9 +5105,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5258,6 +5143,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5268,9 +5154,7 @@ mutation CreateJob($input: CreateJobInput) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -5284,6 +5168,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5293,6 +5178,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5321,9 +5207,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5335,6 +5219,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5344,6 +5229,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5372,9 +5258,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5412,6 +5296,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5422,9 +5307,7 @@ mutation CreateJob($input: CreateJobInput) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -5448,6 +5331,7 @@ mutation CreateJob($input: CreateJobInput) {
           isPublic
           parameters {
             page {
+              pageSize
               pageOrientation
             }
           }
@@ -5472,6 +5356,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5481,6 +5366,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5509,9 +5395,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5522,9 +5406,7 @@ mutation CreateJob($input: CreateJobInput) {
           }
           completedAt
         }
-        parameters {
-          todo
-        }
+        parameters
         createdAt
         updatedAt
       }
@@ -5558,12 +5440,7 @@ mutation CreateJob($input: CreateJobInput) {
               bottom
               bottomMeasure
             }
-            pageSize {
-              width
-              widthMeasure
-              height
-              heightMeasure
-            }
+            pageSize
             pageOrientation
           }
         }
@@ -5590,6 +5467,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5599,6 +5477,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5627,9 +5506,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5641,6 +5518,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5650,6 +5528,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5678,9 +5557,7 @@ mutation CreateJob($input: CreateJobInput) {
               id
               completedAt
             }
-            parameters {
-              todo
-            }
+            parameters
             createdAt
             updatedAt
           }
@@ -5718,6 +5595,7 @@ mutation CreateJob($input: CreateJobInput) {
               outputType
               type
               status
+              parameters
               createdAt
               updatedAt
             }
@@ -5728,9 +5606,7 @@ mutation CreateJob($input: CreateJobInput) {
             }
             completedAt
           }
-          parameters {
-            todo
-          }
+          parameters
           createdAt
           updatedAt
         }
@@ -5741,9 +5617,7 @@ mutation CreateJob($input: CreateJobInput) {
         }
         completedAt
       }
-      parameters {
-        todo
-      }
+      parameters
       createdAt
       updatedAt
     }
@@ -5833,12 +5707,7 @@ mutation CreateTheme($name: String, $isPublic: Boolean, $parameters: ThemeParame
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -5900,12 +5769,7 @@ mutation CreateThemeInCollection($collectionId: Long, $name: String, $isPublic: 
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -6158,12 +6022,7 @@ mutation UpdateTheme($id: Long, $expectedUpdatedAt: OffsetDateTime, $name: Strin
           bottom
           bottomMeasure
         }
-        pageSize {
-          width
-          widthMeasure
-          height
-          heightMeasure
-        }
+        pageSize
         pageOrientation
       }
     }
@@ -6263,9 +6122,7 @@ _Только те, на которые ссылаются запросы и м�
 | Тип | Вид | Содержимое | Описание |
 |---|---|---|---|
 | `AccessPermissions` | type | 3 поля | — |
-| `CreateJobInput` | type | 8 полей | — |
 | `CreateJobResult` | type | 2 поля | — |
-| `JobParameters` | type | 1 поле | — |
 | `JobRequest` | type | 14 полей | — |
 | `JobResult` | type | 4 поля | — |
 | `JobStatus` | enum | 12 значений | — |
@@ -6276,7 +6133,6 @@ _Только те, на которые ссылаются запросы и м�
 | `PageBorder` | type | 8 полей | — |
 | `PageOrientation` | enum | 2 значения | — |
 | `PageParameters` | type | 3 поля | — |
-| `PageSize` | type | 4 поля | — |
 | `Style` | type | 4 поля | — |
 | `StyleDescription` | type | 1 поле | Opaque JSON object retained until each style type receives its typed schema. |
 | `StyleType` | enum | 3 значения | — |
@@ -6299,31 +6155,12 @@ _Только те, на которые ссылаются запросы и м�
 | `edit` | `Boolean` | `false` | — |
 | `delete` | `Boolean` | `false` | — |
 
-#### `CreateJobInput` — type
-
-| Поле | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `primaryMediaHash` | `String` | — | — |
-| `attachmentMediaHashes` | `List<String>` | `emptyList()` | — |
-| `inputType` | `String` | — | — |
-| `outputType` | `String` | — | — |
-| `type` | `JobType` | — | — |
-| `themeId` | `Long` | — | — |
-| `parameters` | `JobParameters` | — | — |
-| `idempotencyKey` | `String` | — | — |
-
 #### `CreateJobResult` — type
 
 | Поле | Тип | По умолчанию | Описание |
 |---|---|---|---|
 | `job` | `JobRequest` | — | — |
 | `missingMediaHashes` | `List<String>` | — | — |
-
-#### `JobParameters` — type
-
-| Поле | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `todo` | `Long` | — | — |
 
 #### `JobRequest` — type
 
@@ -6405,15 +6242,6 @@ _Только те, на которые ссылаются запросы и м�
 | `border` | `PageBorder` | `PageBorder()` | — |
 | `pageSize` | `PageSize` | `PageSize.A4` | — |
 | `pageOrientation` | `PageOrientation` | `PageOrientation.PORTRAIT` | — |
-
-#### `PageSize` — type
-
-| Поле | Тип | По умолчанию | Описание |
-|---|---|---|---|
-| `width` | `Float` | — | — |
-| `widthMeasure` | `Measurement` | — | — |
-| `height` | `Float` | — | — |
-| `heightMeasure` | `Measurement` | — | — |
 
 #### `Style` — type
 
