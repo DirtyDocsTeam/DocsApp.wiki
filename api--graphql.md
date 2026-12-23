@@ -5634,7 +5634,7 @@ mutation CreateJob($input: CreateJobInput) {
 
 </details>
 
-_Объявлено: [`JobMutation.kt:48`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L48)_
+_Объявлено: [`JobMutation.kt:49`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L49)_
 
 #### `createStyle(themeId: Long, type: StyleType, exampleText: String, dataJson: String): Style`
 
@@ -5827,7 +5827,7 @@ mutation DeleteJob($externalId: String) {
 
 </details>
 
-_Объявлено: [`JobMutation.kt:140`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L140)_
+_Объявлено: [`JobMutation.kt:141`](https://github.com/DirtyDocsTeam/DocsApp/blob/main/backend/api/src/main/kotlin/ru/dirtydocs/api/jobs/JobMutation.kt#L141)_
 
 #### `deleteStyle(id: Long): Boolean`
 
